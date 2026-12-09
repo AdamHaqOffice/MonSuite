@@ -355,3 +355,20 @@ html[data-theme="dark"] .product-detail-panel li,
 html[data-theme="dark"] .product-detail-panel label,
 html[data-theme="dark"] .product-card h3 {color:#d9e9f9;}
 html[data-theme="dark"] .product-spec-list dd {color:#e9f6ff;}
+
+/* Product polish: keep the empty inspector legible regardless of old light panel backgrounds. */
+html .airflow-desktop-workspace .setup-workspace > .details-panel .empty-details {
+  background: #172c43 !important;
+  color: #eaf4ff !important;
+  border: 1px solid #41607b;
+  border-radius: 12px;
+  padding: 22px 18px;
+}
+html .airflow-desktop-workspace .setup-workspace > .details-panel .empty-details h2 {
+  color: #ffffff !important;
+  opacity: 1;
+}
+html .airflow-desktop-workspace .setup-workspace > .details-panel .empty-details p {
+  color: #c5d9eb !important;
+  opacity: 1;
+}
