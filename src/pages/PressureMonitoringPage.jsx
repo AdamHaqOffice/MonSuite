@@ -52,7 +52,7 @@ export default function PressureMonitoringPage({ user, onLogout, theme, onToggle
         <section className="technical-compare-hero">
           <p className="eyebrow">PRODUCT INTELLIGENCE / ENGINEERING REFERENCE</p>
           <h1>Technical Feature Comparison</h1>
-          <p>Compare documented competitor capabilities against our current monitor and Abatement Link ecosystem. This is a technical capability reference—not a sales script.</p>
+          <p>Compare documented competitor capabilities against our current monitor and Abatement Connect ecosystem. This is a technical capability reference—not a sales script.</p>
           <div className="technical-compare-stats">
             <span><strong>{competitorMatrix.length}</strong> Competitor platforms reviewed</span>
             <span><strong>{technicalFeatures.length}</strong> Capability categories</span>
@@ -105,14 +105,14 @@ export default function PressureMonitoringPage({ user, onLogout, theme, onToggle
           <div className="technical-position-card warning">
             <p className="eyebrow">GAPS / NOT YET VERIFIED</p>
             <h3>Workflow depth and automated documentation</h3>
-            <p>Several vendors describe scheduled reports, alarm acknowledgement, escalation, or audit histories. Those functions need release-specific verification in Abatement Link before we can claim feature parity.</p>
+            <p>Several vendors describe scheduled reports, alarm acknowledgement, escalation, or audit histories. Those functions need release-specific verification in Abatement Connect before we can claim feature parity.</p>
             <small>An “unconfirmed” matrix cell is not evidence of a competitor weakness.</small>
           </div>
         </section>
 
         <section className="technical-gap-panel">
           <p className="eyebrow">GAPS / CONFIRMATION BACKLOG</p>
-          <h2>Priority areas to validate in Abatement Link</h2>
+          <h2>Priority areas to validate in Abatement Connect</h2>
           <div className="technical-gap-grid">
             <article><strong>Alarm escalation and acknowledgement</strong><p>Confirm workflow, escalation rules, assigned responder, and retained timestamps—not merely alert delivery.</p></article>
             <article><strong>Report generation</strong><p>Check scheduled PDFs, excursion summaries, data completeness, and final closeout packages by release.</p></article>
@@ -255,9 +255,9 @@ export default function PressureMonitoringPage({ user, onLogout, theme, onToggle
         <section className="connect-pressure-card">
           <div>
             <p className="eyebrow">Remote alarms + records</p>
-            <h2>Use AT Connect and Abatement Link when alarm history and online pressure data matter.</h2>
+            <h2>Use AT Connect and Abatement Connect when alarm history and online pressure data matter.</h2>
             <p>
-              Use the AT Connect mobile app first for connected monitor setup and phone push alarm notifications. Abatement Link is the right home for live projects, project reports, user tracking, and audit records.
+              Use the AT Connect mobile app first for connected monitor setup and phone push alarm notifications. Abatement Connect is the right home for live projects, project reports, user tracking, and audit records.
             </p>
           </div>
           <div className="connect-action-stack">
