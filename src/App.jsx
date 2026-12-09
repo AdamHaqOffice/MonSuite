@@ -19,7 +19,6 @@ import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import SetupBuilderPage from './pages/SetupBuilderPage.jsx';
 import ChatbotPage from './pages/ChatbotPage.jsx';
 import SystemBuilderPage from './pages/SystemBuilderPage.jsx';
-import NewsPage from './pages/NewsPage.jsx';
 
 import ATConnectPage from './pages/ATConnectPage.jsx';
 import PressureMonitoringPage from './pages/PressureMonitoringPage.jsx';
@@ -262,14 +261,6 @@ export default function App() {
         element={(
           <ProtectedRoute user={user} loading={loading}>
             <FirmwarePage user={user} {...protectedPageProps} />
-          </ProtectedRoute>
-        )}
-      />
-      <Route
-        path="/news"
-        element={(
-          <ProtectedRoute user={user} loading={loading}>
-            <NewsPage user={user} {...protectedPageProps} />
           </ProtectedRoute>
         )}
       />
