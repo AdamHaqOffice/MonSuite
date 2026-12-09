@@ -106,7 +106,7 @@ const customerQuestions = [
   'Is the goal recirculation, negative pressure, positive pressure, or both?',
   'What room size, ceiling height, duct path, and exhaust location should be assumed?',
   'What power is available: 120V 15A/20A, multiple circuits, or 230V?',
-  'Do they need live alerts, reports, or a final project record in Abatement Link?',
+  'Do they need live alerts, reports, or a final project record in Abatement Connect?',
 ];
 
 const plannerFlowLabels = {
@@ -384,7 +384,7 @@ function getMonitoringPackage(form, result, placedSummary) {
       name: 'AGIM3 / RPM multi-sensor package',
       level: 'Full documentation package',
       reason: 'Use when pressure plus environmental/particle evidence, live alerts, and reporting matter.',
-      include: ['RPM', 'pressure sensing', 'temp/RH', 'particle monitoring when required', 'Abatement Link Projects for reports and user tracking'],
+      include: ['RPM', 'pressure sensing', 'temp/RH', 'particle monitoring when required', 'Abatement Connect Projects for reports and user tracking'],
     };
   }
 
@@ -393,7 +393,7 @@ function getMonitoringPackage(form, result, placedSummary) {
       name: 'RPM fixed pressure package',
       level: 'Fixed monitoring package',
       reason: 'Use when the project needs a more permanent wall-mounted pressure record and shared reporting path.',
-      include: ['RPM', 'pressure tubing/reference point', 'AT Connect / Abatement Link', 'alarm history and report export'],
+      include: ['RPM', 'pressure tubing/reference point', 'AT Connect / Abatement Connect', 'alarm history and report export'],
     };
   }
 
