@@ -228,14 +228,14 @@ function ImportPanel({ project, userEmail, onProjectChange }) {
           <p className="eyebrow">CSV import</p>
           <h2>Import monitoring data</h2>
         </div>
-        <p>Use CSV exports from Abatement Link. The original CSV is preserved, and raw imported measurements are not editable.</p>
+        <p>Use CSV exports from Abatement Connect. The original CSV is preserved, and raw imported measurements are not editable.</p>
       </div>
       <input className="project-file-input" type="file" accept=".csv,text/csv" onChange={handleFile} />
       {loading ? <p>Reading CSV…</p> : null}
       {importError ? <p className="form-warning">{importError}</p> : null}
       {preview ? (
         <div className="import-preview-card">
-          <h3>Abatement Link data import preview</h3>
+          <h3>Abatement Connect data import preview</h3>
           <dl className="project-definition-list">
             <div><dt>File</dt><dd>{preview.fileName}</dd></div>
             <div><dt>Detected period</dt><dd>{preview.earliestTimestamp ? `${new Date(preview.earliestTimestamp).toLocaleString()} through ${new Date(preview.latestTimestamp).toLocaleString()}` : 'Not detected'}</dd></div>
@@ -333,7 +333,7 @@ function Dashboard({ project, onProjectChange, userEmail }) {
 
   return (
     <section className="project-dashboard-grid">
-      <div className="project-banner csv-banner"><strong>CSV DATA — NOT LIVE</strong><span>Measurements below come from imported CSV exports, not a live Abatement Link connection.</span></div>
+      <div className="project-banner csv-banner"><strong>CSV DATA — NOT LIVE</strong><span>Measurements below come from imported CSV exports, not a live Abatement Connect connection.</span></div>
       <StatCard label="Data availability" value={formatPercent(pressure?.dataAvailability)} note="Pressure valid monitored time vs configured period" />
       <StatCard label="Within pressure limits" value={formatPercent(pressure?.withinValidPercent)} note="Of valid pressure-monitored time only" />
       <StatCard label="No data" value={formatDuration(pressure?.noDataMs || 0)} note="Never counted as within-limit time" />
@@ -493,13 +493,13 @@ export default function ProjectsPage({ user, onLogout, theme, onToggleTheme, adm
           <div>
             <p className="eyebrow">Projects</p>
             <h1>Projects</h1>
-            <p>Create an ICRA / healthcare construction monitoring project, import Abatement Link CSV exports, document excursions, and generate a factual report.</p>
+            <p>Create an ICRA / healthcare construction monitoring project, import Abatement Connect CSV exports, document excursions, and generate a factual report.</p>
           </div>
           <button className="button primary" type="button" onClick={() => setShowNew(true)}>New project</button>
         </section>
 
         <section className="project-architecture-card">
-          <strong>PPM4 / RPM / Sensors → Abatement Link → CSV Export → MonSuite → Project Analysis → Project Report</strong>
+          <strong>PPM4 / RPM / Sensors → Abatement Connect → CSV Export → MonSuite → Project Analysis → Project Report</strong>
           <span>CSV is the historical data source for this feature. MonSuite reports evidence against configured requirements; it does not automatically claim ICRA compliance.</span>
         </section>
 
