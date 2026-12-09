@@ -7,7 +7,7 @@ export const projectTypes = [
     id: 'icra_healthcare_construction',
     name: 'ICRA / Healthcare Construction',
     shortName: 'ICRA',
-    description: 'Healthcare construction monitoring project using imported Abatement Link CSV data as the historical data source.',
+    description: 'Healthcare construction monitoring project using imported Abatement Connect CSV data as the historical data source.',
   },
 ];
 
