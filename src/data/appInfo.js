@@ -1,8 +1,10 @@
-export const APP_VERSION = '47.0.0';
-export const APP_BUILD_NAME = 'Product Catalog, Documents & Dark Mode Refinements';
-export const APP_BUILD_DATE = '2026-11-13';
+export const APP_VERSION = '48.0.0';
+export const APP_BUILD_NAME = 'Product Knowledge Profiles & Multilingual Documents';
+export const APP_BUILD_DATE = '2026-12-09';
 
 export const appReleaseNotes = [
+  'Revamped Products into searchable internal knowledge profiles with Overview, Capabilities, Common Questions, Limitations, and Resources tabs.',
+  'Expanded Documents with language filtering and improved Google Drive, Google Docs, Sheets, Slides, and direct download links.',
   'Added browsable Air Scrubber product cards with technical specifications and image placeholders.',
   'Renamed Downloads to Documents and News to Announcements without breaking existing routes.',
   'Removed the duplicated desktop Setup navigation link; Airflow Planner remains the single entry point.',
