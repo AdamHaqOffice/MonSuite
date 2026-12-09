@@ -2,7 +2,7 @@ export const hubSections = [
   {
     title: 'Product Knowledge',
     eyebrow: 'Sales answers',
-    description: 'Browse monitor product details, model notes, accessories, SKUs, FAQs, and internal sales guidance.',
+    description: 'Browse monitor product details, model notes, accessories, capabilities, FAQs, and internal sales guidance.',
     path: '/products',
     status: 'Live',
     icon: '◫',
@@ -10,9 +10,9 @@ export const hubSections = [
   },
 
   {
-    title: 'Abatement Link Projects',
+    title: 'Abatement Connect Projects',
     eyebrow: 'Live monitoring',
-    description: 'Use Abatement Link for live project monitoring, ICRA / healthcare construction records, alerts, user tracking, corrective actions, and reports.',
+    description: 'Use Abatement Connect for live project monitoring, ICRA / healthcare construction records, alerts, user tracking, corrective actions, and reports.',
     externalUrl: 'https://connect.abatement.com',
     status: 'Portal',
     icon: '▣',
@@ -64,15 +64,6 @@ export const hubSections = [
     status: 'Live',
     icon: '↻',
     theme: 'firmware',
-  },
-  {
-    title: 'Announcements',
-    eyebrow: 'Updates',
-    description: 'Monitor product updates, firmware notes, documentation changes, roadmap items, and sales announcements.',
-    path: '/news',
-    status: 'New',
-    icon: '◆',
-    theme: 'news',
   },
   {
     title: 'Support Tickets',
