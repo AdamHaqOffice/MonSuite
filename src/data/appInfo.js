@@ -1,8 +1,15 @@
-export const APP_VERSION = '48.0.0';
-export const APP_BUILD_NAME = 'Product Knowledge Profiles & Multilingual Documents';
+export const APP_VERSION = '48.1.0';
+export const APP_BUILD_NAME = 'Product Profiles & Interface Polish';
 export const APP_BUILD_DATE = '2026-12-09';
 
 export const appReleaseNotes = [
+  'Expanded product overviews to emphasize practical technical and application advantages.',
+  'Simplified product profiles by removing the introductory banner, SKU tags, and the customer-commitment checklist.',
+  'Updated the cellular module image to the actual module-board reference.',
+  'Removed the Announcements page from navigation and application routing.',
+  'Renamed Abatement Link references to Abatement Connect throughout MonSuite.',
+  'Fixed empty equipment-inspector text contrast in the Airflow Planner.',
+  'added apples to the orchard',
   'Revamped Products into searchable internal knowledge profiles with Overview, Capabilities, Common Questions, Limitations, and Resources tabs.',
   'Expanded Documents with language filtering and improved Google Drive, Google Docs, Sheets, Slides, and direct download links.',
   'Added browsable Air Scrubber product cards with technical specifications and image placeholders.',
