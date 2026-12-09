@@ -1,6 +1,6 @@
 export const guideTabs = [
   { id: 'overview', label: 'Sales overview' },
-  { id: 'abatement-link', label: 'Abatement Link Projects' },
+  { id: 'abatement-link', label: 'Abatement Connect Projects' },
   { id: 'competitors', label: 'Competitor matrix' },
   { id: 'reports', label: 'Report gallery' },
   { id: 'roi', label: 'ROI calculator' },
@@ -21,12 +21,12 @@ export const marketValuePillars = [
   {
     title: 'Response workflow is the differentiator',
     description: 'The strongest competitors emphasize who was alerted, who acknowledged, what action happened, and whether the project record is defensible.',
-    proof: 'Alarm acknowledgement, escalation, corrective-action documentation, user tracking, and audit-ready records are the important gaps to close in Abatement Link.',
+    proof: 'Alarm acknowledgement, escalation, corrective-action documentation, user tracking, and audit-ready records are the important gaps to close in Abatement Connect.',
   },
   {
     title: 'MonSuite should help sell the system',
     description: 'MonSuite should not become a second monitoring platform. It should explain the value, help select equipment, and generate clean handoff summaries.',
-    proof: 'The live records and reports belong in Abatement Link; the sales planner and product guidance belong in MonSuite.',
+    proof: 'The live records and reports belong in Abatement Connect; the sales planner and product guidance belong in MonSuite.',
   },
 ];
 
@@ -68,14 +68,14 @@ export const competitorMatrix = [
     company: 'Omni IQ / Omni CleanAir',
     marketSignal: 'Strongest direct pressure-monitoring/reporting competitor.',
     offers: ['Connected pressure monitoring', 'shared projects', 'daily/project reports', 'alarm acknowledgement', 'smart escalation', 'TriZone on G720', 'audit-ready records'],
-    monsuiteResponse: 'Use MonSuite to explain the system value, then push live records/reports into Abatement Link Projects.',
+    monsuiteResponse: 'Use MonSuite to explain the system value, then push live records/reports into Abatement Connect Projects.',
     battlecard: 'Do not sell only a monitor. Sell connected pressure proof, alerts, response history, and the final project record.',
   },
   {
     company: 'INCUE',
     marketSignal: 'Sells ICRA automation, documentation, accountability, and stakeholder reporting.',
     offers: ['remote monitoring', 'automatic documentation', 'scheduled PDF reports', 'project/phasing workflow', 'training/services'],
-    monsuiteResponse: 'Create clear healthcare-construction playbooks and Abatement Link Projects positioning.',
+    monsuiteResponse: 'Create clear healthcare-construction playbooks and Abatement Connect Projects positioning.',
     battlecard: 'INCUE is selling reduced risk and less admin work. Match that language with labor savings and report examples.',
   },
   {
@@ -89,14 +89,14 @@ export const competitorMatrix = [
     company: 'eGate ICRA GUARD',
     marketSignal: 'Closest bundled ICRA kit message: particles + pressure + temperature/RH + cloud + reports + alerts.',
     offers: ['particle monitoring', 'differential pressure', 'temperature/RH', 'cloud dashboard', 'reports', 'alerts', 'gateway/SIM'],
-    monsuiteResponse: 'Position AGIM3/RPM packages with particle + pressure + environmental sensing and Abatement Link reporting.',
+    monsuiteResponse: 'Position AGIM3/RPM packages with particle + pressure + environmental sensing and Abatement Connect reporting.',
     battlecard: 'Customers understand a kit. MonSuite should package monitors/sensors/scrubbers into job-specific bundles.',
   },
   {
     company: 'TSI Link',
     marketSignal: 'Strong environmental data/reporting message around CSV upload, custom reports, dashboards, and smart visualization.',
     offers: ['real-time data access', 'email/SMS alerts', 'CSV uploads', 'custom visualization', 'Excel report creator', 'environmental monitoring workflows'],
-    monsuiteResponse: 'Make MonSuite customer reports clean and make Abatement Link report outputs exportable and professional.',
+    monsuiteResponse: 'Make MonSuite customer reports clean and make Abatement Connect report outputs exportable and professional.',
     battlecard: 'TSI sells turning complex data into reports. Our sales tools should show the final report value early.',
   },
   {
@@ -153,7 +153,7 @@ export const salesPlaybooks = [
     title: 'Healthcare construction / ICRA conversation',
     pain: 'The customer needs proof that containment stayed in the intended pressure relationship while work happened near patient-care spaces.',
     ask: ['Is the facility requiring pressure monitoring?', 'Do they need daily reports or final closeout documentation?', 'Is Wi-Fi allowed or is cellular preferred?', 'Are particles/temp/RH part of the project record?', 'Who needs alarm notifications?'],
-    recommend: ['Pressure monitor at minimum', 'RPM/AGIM3 when fixed monitoring or multi-sensor documentation is expected', 'Abatement Link Projects for live alerts, acknowledgement, user tracking, and reports', 'Air scrubber sizing through the Airflow Planner'],
+    recommend: ['Pressure monitor at minimum', 'RPM/AGIM3 when fixed monitoring or multi-sensor documentation is expected', 'Abatement Connect Projects for live alerts, acknowledgement, user tracking, and reports', 'Air scrubber sizing through the Airflow Planner'],
     doNotPromise: 'Do not say the equipment makes the project ICRA compliant. Say it documents measured conditions against configured project requirements.',
   },
   {
@@ -161,7 +161,7 @@ export const salesPlaybooks = [
     title: 'Negative pressure containment',
     pain: 'The customer needs to keep dirty air from escaping and prove that the containment held over time.',
     ask: ['What is the room/containment size?', 'Where is air exhausting?', 'What target pressure is required?', 'How much ducting is planned?', 'Are logs or alarms required?'],
-    recommend: ['Airflow Planner for scrubber quantity', 'PPM4 for portable pressure verification/logging', 'RPM for fixed wall monitoring', 'AT Connect / Abatement Link if alarms and records matter'],
+    recommend: ['Airflow Planner for scrubber quantity', 'PPM4 for portable pressure verification/logging', 'RPM for fixed wall monitoring', 'AT Connect / Abatement Connect if alarms and records matter'],
     doNotPromise: 'Do not claim airflow alone proves negative pressure. Field pressure must be measured.',
   },
   {
@@ -177,7 +177,7 @@ export const salesPlaybooks = [
     title: 'Asbestos / hazardous dust containment',
     pain: 'The customer needs containment, HEPA filtration, negative pressure verification, logs, and defensible documentation.',
     ask: ['What does the abatement plan/spec require?', 'What pressure target is required?', 'How many containments?', 'How much exhaust ducting?', 'What circuits are available?'],
-    recommend: ['H2KM/H2KMA, BD2K, PAS2400, or PAS5000 depending size/power/site access', 'Pressure monitor package', 'Documentation/reporting path through Abatement Link where required'],
+    recommend: ['H2KM/H2KMA, BD2K, PAS2400, or PAS5000 depending size/power/site access', 'Pressure monitor package', 'Documentation/reporting path through Abatement Connect where required'],
     doNotPromise: 'Do not replace IH/consultant exposure monitoring or regulatory requirements with a scrubber recommendation.',
   },
   {
