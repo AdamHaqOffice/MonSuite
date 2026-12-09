@@ -372,3 +372,35 @@ html .airflow-desktop-workspace .setup-workspace > .details-panel .empty-details
   color: #c5d9eb !important;
   opacity: 1;
 }
+
+
+/* Airflow Planner inspector: use the same deep blue surface for the rules,
+   empty selection, power check, and related inspector cards in both themes.
+   These overrides supersede the legacy white card gradient in styles.css. */
+html .airflow-desktop-workspace .setup-workspace > .details-panel .rules-card,
+html .airflow-desktop-workspace .setup-workspace > .details-panel .empty-details,
+html .airflow-desktop-workspace .setup-workspace > .details-panel .power-card,
+html .airflow-desktop-workspace .setup-workspace > .details-panel .selected-card,
+html .airflow-desktop-workspace .setup-workspace > .details-panel .parts-list-card {
+  background: #172c43 !important;
+  background-image: none !important;
+  color: #eaf4ff !important;
+  border: 1px solid #41607b !important;
+  border-radius: 12px;
+}
+html .airflow-desktop-workspace .setup-workspace > .details-panel .rules-card strong,
+html .airflow-desktop-workspace .setup-workspace > .details-panel .rules-card h2,
+html .airflow-desktop-workspace .setup-workspace > .details-panel .empty-details h2,
+html .airflow-desktop-workspace .setup-workspace > .details-panel .power-card h2,
+html .airflow-desktop-workspace .setup-workspace > .details-panel .selected-card h2,
+html .airflow-desktop-workspace .setup-workspace > .details-panel .parts-list-card h2 {
+  color: #f4f9ff !important;
+}
+html .airflow-desktop-workspace .setup-workspace > .details-panel .rules-card li,
+html .airflow-desktop-workspace .setup-workspace > .details-panel .rules-card ul,
+html .airflow-desktop-workspace .setup-workspace > .details-panel .empty-details p,
+html .airflow-desktop-workspace .setup-workspace > .details-panel .power-card p,
+html .airflow-desktop-workspace .setup-workspace > .details-panel .selected-card p,
+html .airflow-desktop-workspace .setup-workspace > .details-panel .parts-list-card p {
+  color: #c5d9eb !important;
+}
