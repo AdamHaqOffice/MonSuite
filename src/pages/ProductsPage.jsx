@@ -47,18 +47,18 @@ function ProfileContent({ product, tab }) {
         </section>
         <section className="pk48-inset">
           <h4>Technical specification</h4>
-          {product.specs?.length ? <dl className="pk48-spec-table">{product.specs.map(([label, value], i) => <Field key={`${label}-${i}`} label={label}>{value}</Field>)}</dl> : <p className="pk48-muted">No specification fields have been entered.</p>}
+          {product.specs?.length ? <dl className="pk48-spec-table">{product.specs.filter(([label]) => !/\bsku\b|part\s*(?:number|no\.?)/i.test(label)).map(([label, value], i) => <Field key={`${label}-${i}`} label={label}>{value}</Field>)}</dl> : <p className="pk48-muted">No specification fields have been entered.</p>}
         </section>
       </div>
     </div>
   );
 
   if (tab === 'questions') {
-    const specs = product.specs || [];
+    const specs = (product.specs || []).filter(([label]) => !/\bsku\b|part\s*(?:number|no\.?)/i.test(label));
     const entries = [
       { q: `What is ${product.shortName || product.name} primarily used for?`, a: product.summary || product.tagline || 'See the product overview and linked documents.' },
       { q: 'Which technical details should I be ready to discuss?', a: specs.length ? `The catalog lists ${specs.slice(0, 4).map(([name, val]) => `${name}: ${val}`).join('; ')}. See Capabilities for the complete list.` : 'No detailed specifications are recorded; consult engineering or the manufacturer documents.' },
-      { q: 'What should I check before recommending it?', a: product.setupNotes?.length ? product.setupNotes[0] : 'Confirm the application, exact model/SKU, power, accessories, and installation requirements.' },
+      { q: 'What should I check before recommending it?', a: product.setupNotes?.length ? product.setupNotes[0] : 'Check the application, operating conditions, power availability, accessories, and installation requirements.' },
       { q: 'Where can I find the supporting documentation?', a: product.relatedDocs?.some((doc) => doc.href) ? 'Open the Resources tab to access the linked manuals and guides.' : 'No direct document link has been assigned to this product yet. Check the Documents library.' },
     ];
     return <div className="pk48-tab-content"><div className="pk48-section-intro"><h3>Questions sales should be able to answer</h3><p>Quick answers assembled from the product profile—not a substitute for a current specification or engineering confirmation.</p></div><div className="pk48-faq">{entries.map(({ q, a }) => <details key={q} className="pk48-faq-item"><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></div>;
@@ -68,7 +68,6 @@ function ProfileContent({ product, tab }) {
     <div className="pk48-tab-content">
       <div className="pk48-section-intro"><h3>Installation considerations & limitations</h3><p>These are the setup notes recorded for this product, followed by general sales verification checks. Do not treat undocumented capabilities as confirmed.</p></div>
       <section className="pk48-inset"><h4>Product-specific setup notes</h4>{product.setupNotes?.length ? <ul className="pk48-note-list">{product.setupNotes.map((note, i) => <li key={`${i}-${note}`}>{note}</li>)}</ul> : <p className="pk48-muted">No product-specific limitations have been documented yet. Refer to the current manual.</p>}</section>
-      <section className="pk48-verify"><h4>Confirm before committing to a customer</h4><ul><li>Exact model, revision, SKU, and available accessories.</li><li>Site conditions and compatibility with the proposed application.</li><li>Required power, installation, and connectivity provisions, where relevant.</li><li>Any capability not supported by the linked product documentation.</li></ul></section>
     </div>
   );
 
@@ -83,9 +82,15 @@ function ProfileContent({ product, tab }) {
   return <div className="pk48-tab-content">
     <div className="pk48-section-intro"><h3>Product overview</h3><p>What this product does and where it fits in the Abatement Technologies lineup.</p></div>
     <div className="pk48-summary">{product.summary || product.tagline || 'No overview has been recorded.'}</div>
+    <section className="pk48-inset pk48-value-section">
+      <h4>Key advantages</h4>
+      <p className="pk48-muted">A practical look at the capabilities and operational benefits that distinguish this product for its intended applications.</p>
+      {product.highlights?.length ? <ul className="pk48-check-list">{product.highlights.slice(0, 4).map((item, i) => <li key={`${i}-value-${item}`}>{item}</li>)}</ul> : <p className="pk48-muted">Refer to the product's capabilities and supporting documents for more details.</p>}
+      {product.tagline && product.tagline !== product.summary ? <p className="pk48-application-summary">{product.tagline}</p> : null}
+    </section>
     <div className="pk48-two-column">
-      <section className="pk48-inset"><h4>At a glance</h4><dl className="pk48-spec-table"><Field label="Product">{product.name}</Field><Field label="SKU / model">{product.sku || 'Not specified'}</Field><Field label="Family">{product.category}</Field>{(product.specs || []).slice(0, 3).map(([label, value], i) => <Field key={`${label}-${i}`} label={label}>{value}</Field>)}</dl></section>
-      <section className="pk48-inset"><h4>What sales should know</h4>{product.highlights?.length ? <ul className="pk48-check-list">{product.highlights.slice(0, 5).map((item, i) => <li key={`${i}-${item}`}>{item}</li>)}</ul> : <p className="pk48-muted">No highlights recorded yet.</p>}</section>
+      <section className="pk48-inset"><h4>At a glance</h4><dl className="pk48-spec-table"><Field label="Product">{product.name}</Field><Field label="Family">{product.category}</Field>{(product.specs || []).filter(([label]) => !/\bsku\b|part\s*(?:number|no\.?)/i.test(label)).slice(0, 3).map(([label, value], i) => <Field key={`${label}-${i}`} label={label}>{value}</Field>)}</dl></section>
+      <section className="pk48-inset"><h4>Performance & application highlights</h4>{product.highlights?.length ? <ul className="pk48-check-list">{product.highlights.slice(0, 5).map((item, i) => <li key={`${i}-${item}`}>{item}</li>)}</ul> : <p className="pk48-muted">No highlights recorded yet.</p>}</section>
     </div>
   </div>;
 }
@@ -115,20 +120,16 @@ export default function ProductsPage({ user, onLogout, theme, onToggleTheme }) {
   return (
     <AppShell user={user} onLogout={onLogout} theme={theme} onToggleTheme={onToggleTheme}>
       <main className="page-wrap pk48-page">
-        <header className="pk48-hero">
-          <div><p className="pk48-overline">MONSUITE / INTERNAL PRODUCT KNOWLEDGE</p><h1>Product Knowledge</h1><p>A technical reference for customer conversations. Find what a product does, what to verify, and the documents that support it.</p></div>
-          <div className="pk48-hero-stat"><strong>{products.length}</strong><span>Product profiles</span><small>Information subject to current model documentation</small></div>
-        </header>
-        <div className="pk48-workspace">
+                <div className="pk48-workspace">
           <aside className="pk48-library" aria-label="Product library">
             <div className="pk48-library-top"><h2>Product library</h2><span>{filtered.length} shown</span></div>
-            <label className="pk48-search"><span className="sr-only">Search products</span><span aria-hidden="true">⌕</span><input type="search" placeholder="Search product, SKU, feature…" value={search} onChange={(event) => setSearch(event.target.value)} /></label>
+            <label className="pk48-search"><span className="sr-only">Search products</span><span aria-hidden="true">⌕</span><input type="search" placeholder="Search products and features…" value={search} onChange={(event) => setSearch(event.target.value)} /></label>
             <div className="pk48-categories" aria-label="Filter product categories">{productCategories.map((cat) => <button key={cat} type="button" className={category === cat ? 'selected' : ''} onClick={() => { setCategory(cat); setTab('overview'); }}>{cat}</button>)}</div>
-            <div className="pk48-list">{filtered.length ? filtered.map((product) => <button key={product.id} type="button" onClick={() => selectProduct(product.id)} className={`pk48-product-row ${selected?.id === product.id ? 'selected' : ''}`} aria-pressed={selected?.id === product.id}><ProductPhoto product={product} className="pk48-thumbnail" /><span className="pk48-product-row-text"><strong>{product.shortName || product.name}</strong><small>{product.name}</small><em>{product.sku}</em></span><span className="pk48-row-arrow" aria-hidden="true">›</span></button>) : <p className="pk48-empty">No matching products. Try clearing the search or category filter.</p>}</div>
+            <div className="pk48-list">{filtered.length ? filtered.map((product) => <button key={product.id} type="button" onClick={() => selectProduct(product.id)} className={`pk48-product-row ${selected?.id === product.id ? 'selected' : ''}`} aria-pressed={selected?.id === product.id}><ProductPhoto product={product} className="pk48-thumbnail" /><span className="pk48-product-row-text"><strong>{product.shortName || product.name}</strong><small>{product.name}</small></span><span className="pk48-row-arrow" aria-hidden="true">›</span></button>) : <p className="pk48-empty">No matching products. Try clearing the search or category filter.</p>}</div>
           </aside>
           <section className="pk48-profile" id="pk48-product-profile" aria-label="Selected product profile">
             {selected ? <>
-              <div className="pk48-profile-top"><div className="pk48-profile-intro"><span className="pk48-category-label">{selected.category} / {selected.eyebrow || 'Technical profile'}</span><h2>{selected.name}</h2><p>{selected.tagline}</p><div className="pk48-profile-chips"><span>SKU: {selected.sku || 'Not specified'}</span><span>Internal reference</span></div></div><ProductPhoto product={selected} className="pk48-feature-photo" /></div>
+              <div className="pk48-profile-top"><div className="pk48-profile-intro"><span className="pk48-category-label">{selected.category} / {selected.eyebrow || 'Technical profile'}</span><h2>{selected.name}</h2><p>{selected.tagline}</p></div><ProductPhoto product={selected} className="pk48-feature-photo" /></div>
               <nav className="pk48-tabs" aria-label="Product information tabs">{PROFILE_TABS.map((item) => <button key={item.id} type="button" className={tab === item.id ? 'active' : ''} aria-current={tab === item.id ? 'page' : undefined} onClick={() => setTab(item.id)}>{item.name}</button>)}</nav>
               <ProfileContent product={selected} tab={tab} />
               <footer className="pk48-profile-footer"><span>Have a customer question that isn't answered here? Consult the linked product documentation or confirm with the technical team.</span><a href="/support">Technical support ↗</a></footer>
