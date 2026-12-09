@@ -225,8 +225,8 @@ export const products = [
     shortName: 'Cellular',
     sku: 'PMA-CM',
     category: 'Connectivity',
-    image: '/product-images/cellular.jpg',
-    gallery: ['/product-images/cellular.jpg', '/product-images/cellular-board.jpg'],
+    image: '/product-images/cellular-board.jpg',
+    gallery: ['/product-images/cellular-board.jpg'],
     eyebrow: 'Remote connectivity',
     tagline: 'Cellular add-on module for remote monitoring workflows.',
     summary:
