@@ -1,8 +1,10 @@
-export const APP_VERSION = '48.1.0';
-export const APP_BUILD_NAME = 'Product Profiles & Interface Polish';
-export const APP_BUILD_DATE = '2026-12-09';
+export const APP_VERSION = '48.2.0';
+export const APP_BUILD_NAME = 'Standalone Airflow Planner Extraction';
+export const APP_BUILD_DATE = '2026-12-11';
 
 export const appReleaseNotes = [
+  'Moved Airflow Planner into the independent Abatement-Airflow-Planner GitHub repository for separate updates and deployment.',
+  'Removed the embedded Airflow Planner workspace, navigation card, and old local routes until the standalone Netlify URL is ready.',
   'Expanded product overviews to emphasize practical technical and application advantages.',
   'Simplified product profiles by removing the introductory banner, SKU tags, and the customer-commitment checklist.',
   'Updated the cellular module image to the actual module-board reference.',
