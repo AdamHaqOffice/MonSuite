@@ -30,7 +30,7 @@ Connect this standalone repository to a new Netlify site. Netlify build command:
 ## Important migration notes
 
 - The planner does **not** require MonSuite, Firebase, or Google account sign-in in this standalone configuration. The deployed URL is therefore available to anyone who can reach it unless Netlify access controls are configured.
-- Local browser storage currently uses legacy `monsuite-*` keys to preserve saved draft behavior; note that storage is origin-specific, so existing MonSuite browser drafts do **not** automatically transfer to the new Netlify domain. Export JSON from the old site as needed.
+- Browser drafts and saved layouts use `airflow-planner-*` keys. Browser storage is origin-specific, so existing MonSuite drafts do **not** automatically transfer to the new Netlify domain. Export JSON from the old site and import/recreate the layout on the new site as needed.
 - The original MonSuite contains a mobile System Builder. This standalone app includes the main desktop-oriented Airflow Planner, not the System Builder.
 - Some old product/spec data and larger CSS stylesheets are retained to preserve functionality; refactor safely after verifying UI parity.
 - Project changes in this branch are **not automatically deployed** from a future separate repository. Make the new repository the Netlify site's source.
