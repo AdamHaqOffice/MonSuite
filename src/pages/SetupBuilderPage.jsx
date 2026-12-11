@@ -1466,7 +1466,7 @@ export default function SetupBuilderPage({ user, onLogout, theme, onToggleTheme 
       <main className="setup-builder-page setup-builder-v4 airflow-desktop-workspace">
         <section className="setup-header">
           <div>
-            <p className="eyebrow">MonSuite / Engineering workspace</p>
+            <p className="eyebrow">Airflow Planner / Engineering workspace</p>
             <h1>Airflow Planner</h1>
             <p>
               Draw the containment first. Drag equipment, set duct paths and power connections, then generate a sizing report when the layout is ready.
@@ -1489,7 +1489,7 @@ export default function SetupBuilderPage({ user, onLogout, theme, onToggleTheme 
 
         <div className="mobile-setup-warning">
           <strong>Desktop/tablet recommended.</strong>
-          <span> On small screens, use the System Builder page for a simpler mobile workflow.</span>
+          <span> Use a tablet or desktop screen for precise equipment placement and ducting.</span>
         </div>
 
         <section className="setup-workspace">

@@ -1,11 +1,11 @@
 {
-  "name": "Abatement MonSuite",
-  "short_name": "MonSuite",
-  "description": "Abatement Technologies monitor support hub and mobile system builder.",
-  "start_url": "/hub",
+  "name": "Abatement Airflow Planner",
+  "short_name": "Airflow Planner",
+  "description": "Standalone air scrubber sizing and containment layout planner.",
+  "start_url": "/",
   "display": "standalone",
-  "background_color": "#050a12",
-  "theme_color": "#0b6fc6",
+  "background_color": "#081322",
+  "theme_color": "#0b2035",
   "icons": [
     {
       "src": "/icon-192.png",
