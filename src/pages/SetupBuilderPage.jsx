@@ -757,7 +757,7 @@ export default function SetupBuilderPage({ user, onLogout, theme, onToggleTheme 
   const [quickForm, setQuickForm] = useState(DEFAULT_PROJECT_FORM);
   const [generatedReport, setGeneratedReport] = useState(null);
   const [savedPlans, setSavedPlans] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('monsuite-saved-plans') || '[]'); }
+    try { return JSON.parse(localStorage.getItem('airflow-planner-saved-plans') || '[]'); }
     catch { return []; }
   });
   const [selectedPlanId, setSelectedPlanId] = useState('');
@@ -808,7 +808,7 @@ export default function SetupBuilderPage({ user, onLogout, theme, onToggleTheme 
   const requiredCfm = Math.round((drawingMetrics.volumeFt3 * Math.max(0, Number(projectForm.targetAch) || 0)) / 60);
 
   function handleInventoryDragStart(event, item) {
-    event.dataTransfer.setData('application/monsuite-item', item.sku);
+    event.dataTransfer.setData('application/airflow-planner-item', item.sku);
     event.dataTransfer.effectAllowed = 'copy';
   }
 
@@ -948,7 +948,7 @@ export default function SetupBuilderPage({ user, onLogout, theme, onToggleTheme 
 
   function handleDuctDragStart(event) {
     if (!pendingDuct) return;
-    event.dataTransfer.setData('application/monsuite-duct', JSON.stringify(pendingDuct));
+    event.dataTransfer.setData('application/airflow-planner-duct', JSON.stringify(pendingDuct));
     event.dataTransfer.effectAllowed = 'copy';
   }
 
@@ -958,7 +958,7 @@ export default function SetupBuilderPage({ user, onLogout, theme, onToggleTheme 
 
     const pointer = getPointerPosition(event, canvasRef.current);
     const canvasSize = getCanvasSize(canvasRef.current);
-    const ductData = event.dataTransfer.getData('application/monsuite-duct');
+    const ductData = event.dataTransfer.getData('application/airflow-planner-duct');
 
     if (ductData) {
       try {
@@ -989,7 +989,7 @@ export default function SetupBuilderPage({ user, onLogout, theme, onToggleTheme 
       return;
     }
 
-    const sku = event.dataTransfer.getData('application/monsuite-item');
+    const sku = event.dataTransfer.getData('application/airflow-planner-item');
     const catalogItem = findPlannerInventoryItem(sku);
     if (!catalogItem) return;
 
@@ -1339,12 +1339,12 @@ export default function SetupBuilderPage({ user, onLogout, theme, onToggleTheme 
 
   function saveDraft() {
     const draft = { placedItems, connections, walls, doors, projectForm, savedAt: new Date().toISOString() };
-    localStorage.setItem('monsuite-setup-draft', JSON.stringify(draft));
+    localStorage.setItem('airflow-planner-setup-draft', JSON.stringify(draft));
     setNotice('Draft saved in this browser.');
   }
 
   function loadDraft() {
-    const rawDraft = localStorage.getItem('monsuite-setup-draft');
+    const rawDraft = localStorage.getItem('airflow-planner-setup-draft');
     if (!rawDraft) {
       setNotice('No saved draft found in this browser.');
       return;
@@ -1379,7 +1379,7 @@ export default function SetupBuilderPage({ user, onLogout, theme, onToggleTheme 
     const plan = { id: makeId('plan'), name: name.trim() || 'Untitled layout', savedAt: new Date().toISOString(), placedItems, connections, walls, doors, projectForm };
     const next = [plan, ...savedPlans].slice(0, 30);
     try {
-      localStorage.setItem('monsuite-saved-plans', JSON.stringify(next));
+      localStorage.setItem('airflow-planner-saved-plans', JSON.stringify(next));
       setSavedPlans(next);
       setSelectedPlanId(plan.id);
       setNotice('Named setup saved to this browser. Export JSON for a portable backup.');
@@ -1420,7 +1420,7 @@ export default function SetupBuilderPage({ user, onLogout, theme, onToggleTheme 
   function downloadGeneratedReport() {
     if (!generatedReport) return;
     const rows = [
-      'MONSUITE | AIRFLOW PLANNING REPORT',
+      'ABATEMENT | AIRFLOW PLANNING REPORT',
       'Generated: ' + generatedReport.createdAt,
       'Project: ' + (projectForm.projectName || 'Untitled'),
       'Room: ' + (projectForm.roomName || 'Not specified'),
@@ -1446,7 +1446,7 @@ export default function SetupBuilderPage({ user, onLogout, theme, onToggleTheme 
       'DESIGN REVIEW: Airflow figures are preliminary. Verify actual flow with filters and duct losses, pressure measurements, circuit capacity, regulatory/ICRA specifications and the authority having jurisdiction.'
     ];
     const url = URL.createObjectURL(new Blob([rows.join('\n')], {type:'text/plain;charset=utf-8'}));
-    const a = document.createElement('a'); a.href=url; a.download='monsuite-airflow-report.txt'; a.click(); URL.revokeObjectURL(url);
+    const a = document.createElement('a'); a.href=url; a.download='airflow-planner-report.txt'; a.click(); URL.revokeObjectURL(url);
   }
 
   function exportJson() {
@@ -1455,7 +1455,7 @@ export default function SetupBuilderPage({ user, onLogout, theme, onToggleTheme 
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'monsuite-setup-draft.json';
+    link.download = 'airflow-planner-setup-draft.json';
     link.click();
     URL.revokeObjectURL(url);
     setNotice('Setup JSON exported.');
