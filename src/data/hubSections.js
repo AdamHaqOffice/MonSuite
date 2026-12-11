@@ -20,16 +20,6 @@ export const hubSections = [
   },
 
   {
-    title: 'Airflow Planner',
-    eyebrow: 'Desktop CAD + scrubber sizing',
-    description: 'Draw the room, place monitors, sensors, ducts, and scrubbers, then generate a practical equipment report with scrubber count and monitor recommendation.',
-    path: '/scrubber-selector',
-    status: 'New',
-    icon: '⌁',
-    theme: 'scrubber',
-  },
-
-  {
     title: 'AT Connect',
     eyebrow: 'Mobile + web',
     description: 'Help users connect PPM4 or RPM to the AT Connect app for push alarm notifications, online pressure data, alarm history, and web downloads.',
