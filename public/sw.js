@@ -1,4 +1,4 @@
-const CACHE_NAME = 'monsuite-shell-v48-1';
+const CACHE_NAME = 'monsuite-shell-v48-2';
 const APP_SHELL = [
   '/',
   '/hub',
@@ -12,7 +12,6 @@ const APP_SHELL = [
   '/system-builder',
   '/at-connect',
   '/pressure-monitoring',
-  '/scrubber-selector',
   '/settings',
   '/manifest.webmanifest',
   '/version.json',
