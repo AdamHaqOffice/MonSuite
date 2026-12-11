@@ -16,7 +16,6 @@ import FirmwarePage from './pages/FirmwarePage.jsx';
 import ProductsPage from './pages/ProductsPage.jsx';
 import SupportPage from './pages/SupportPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
-import SetupBuilderPage from './pages/SetupBuilderPage.jsx';
 import ChatbotPage from './pages/ChatbotPage.jsx';
 import SystemBuilderPage from './pages/SystemBuilderPage.jsx';
 
@@ -264,14 +263,7 @@ export default function App() {
           </ProtectedRoute>
         )}
       />
-      <Route
-        path="/scrubber-selector"
-        element={(
-          <ProtectedRoute user={user} loading={loading}>
-            <SetupBuilderPage user={user} {...protectedPageProps} />
-          </ProtectedRoute>
-        )}
-      />
+      <Route path="/scrubber-selector" element={<Navigate to="/hub" replace />} />
       <Route
         path="/at-connect"
         element={(
@@ -315,7 +307,7 @@ export default function App() {
       />
       <Route
         path="/setup-builder"
-        element={<Navigate to="/scrubber-selector" replace />}
+        element={<Navigate to="/hub" replace />}
       />
       <Route
         path="/parts-costing"
