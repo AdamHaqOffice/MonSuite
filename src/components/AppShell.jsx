@@ -50,7 +50,6 @@ export default function AppShell({ user, onLogout, theme = 'light', onToggleThem
           <NavLink to="/products">Products</NavLink>
           <NavLink to="/downloads">Documents</NavLink>
           <NavLink to="/firmware">Firmware</NavLink>
-          <NavLink to="/scrubber-selector">Airflow Planner</NavLink>
           <NavLink to="/at-connect">AT Connect</NavLink>
           <NavLink to="/pressure-monitoring">Technical Comparison</NavLink>
           <NavLink to="/ai-assistant">AbateBot</NavLink>
