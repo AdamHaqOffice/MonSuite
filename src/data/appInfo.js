@@ -1,8 +1,10 @@
-export const APP_VERSION = '48.2.0';
-export const APP_BUILD_NAME = 'Standalone Airflow Planner Extraction';
+export const APP_VERSION = '48.3.0';
+export const APP_BUILD_NAME = 'MonSuite Academy PPM4 Simulator';
 export const APP_BUILD_DATE = '2026-12-11';
 
 export const appReleaseNotes = [
+  'Introduced MonSuite Academy with an interactive PPM4 touch-screen training simulator, room/reference tubing, pressure controls, sensor connections, calibration exercises, alarm settings, and guided tasks.',
+  'Academy simulator is a training prototype; exact firmware menu parity remains subject to device-manual validation.',
   'Moved Airflow Planner into the independent Abatement-Airflow-Planner GitHub repository for separate updates and deployment.',
   'Removed the embedded Airflow Planner workspace, navigation card, and old local routes until the standalone Netlify URL is ready.',
   'Expanded product overviews to emphasize practical technical and application advantages.',
