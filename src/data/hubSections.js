@@ -1,5 +1,14 @@
 export const hubSections = [
   {
+    title: "MonSuite Academy",
+    eyebrow: "Interactive product lab",
+    description: "Operate a simulated PPM4 touch screen, test pressure and alarms, connect tubing and modules, and practice guided tasks.",
+    path: "/academy",
+    status: "Prototype",
+    icon: "★",
+    theme: "products",
+  },
+  {
     title: 'Product Knowledge',
     eyebrow: 'Sales answers',
     description: 'Browse monitor product details, model notes, accessories, capabilities, FAQs, and internal sales guidance.',
