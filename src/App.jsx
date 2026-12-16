@@ -17,6 +17,7 @@ import ProductsPage from './pages/ProductsPage.jsx';
 import SupportPage from './pages/SupportPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import ChatbotPage from './pages/ChatbotPage.jsx';
+import AcademyPage from './pages/AcademyPage.jsx';
 import SystemBuilderPage from './pages/SystemBuilderPage.jsx';
 
 import ATConnectPage from './pages/ATConnectPage.jsx';
@@ -228,6 +229,14 @@ export default function App() {
         element={(
           <ProtectedRoute user={user} loading={loading}>
             <HubPage user={user} {...protectedPageProps} />
+          </ProtectedRoute>
+        )}
+      />
+      <Route
+        path="/academy"
+        element={(
+          <ProtectedRoute user={user} loading={loading}>
+            <AcademyPage user={user} {...protectedPageProps} />
           </ProtectedRoute>
         )}
       />
