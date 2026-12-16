@@ -12,7 +12,7 @@ export default function HubPage({ user, onLogout, theme, onToggleTheme }) {
             <h1>Monitor Support Hub</h1>
             <p>
               Centralize manuals, firmware updates, sales notes, support links, a mobile system builder,
-              and the desktop setup builder in one clean, secure Abatement portal.
+              and interactive device training in one Abatement portal.
             </p>
           </div>
           <div className="hero-panel brand-forward-panel">
@@ -26,7 +26,7 @@ export default function HubPage({ user, onLogout, theme, onToggleTheme }) {
         <section className="search-strip install-strip">
           <label htmlFor="global-search">Quick note</label>
           <input id="global-search" value="Install MonSuite from your browser to use it like an app on mobile." readOnly />
-          <span>On smaller screens, use System Builder. The full Setup Builder is desktop/tablet only.</span>
+          <span>On smaller screens, use System Builder. The Academy's full monitor simulator is easiest on a desktop or tablet.</span>
         </section>
 
         <section className="section-heading">
