@@ -1,7 +1,7 @@
 name: MonSuite build
 on:
   push:
-    branches: [main, extract-standalone-airflow-planner-2026-12-11]
+    branches: [main, feature-monsuite-academy-ppm4-simulator]
   workflow_dispatch:
 jobs:
   build:
