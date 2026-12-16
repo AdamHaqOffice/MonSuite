@@ -48,6 +48,7 @@ export default function AppShell({ user, onLogout, theme = 'light', onToggleThem
         <nav className="nav-links" aria-label="Main navigation">
           <NavLink to="/hub">Hub</NavLink>
           <NavLink to="/products">Products</NavLink>
+          <NavLink to="/academy">Academy</NavLink>
           <NavLink to="/downloads">Documents</NavLink>
           <NavLink to="/firmware">Firmware</NavLink>
           <NavLink to="/at-connect">AT Connect</NavLink>
