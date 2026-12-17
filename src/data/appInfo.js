@@ -1,8 +1,10 @@
-export const APP_VERSION = '48.3.0';
-export const APP_BUILD_NAME = 'MonSuite Academy PPM4 Simulator';
+export const APP_VERSION = '48.4.0';
+export const APP_BUILD_NAME = 'PPM4 Manual-Based Academy & Abatement Brand Colours';
 export const APP_BUILD_DATE = '2026-12-11';
 
 export const appReleaseNotes = [
+  'Replaced the Academy simulator with the PPM4 manual-based 800×480 touchscreen and complete documented menu hierarchy, room configuration, alarms, calibration and practice tasks.',
+  'Applied official Abatement navy, red, dark grey and light grey styling while retaining the actual PPM4 firmware display colours.',
   'Introduced MonSuite Academy with an interactive PPM4 touch-screen training simulator, room/reference tubing, pressure controls, sensor connections, calibration exercises, alarm settings, and guided tasks.',
   'Academy simulator is a training prototype; exact firmware menu parity remains subject to device-manual validation.',
   'Moved Airflow Planner into the independent Abatement-Airflow-Planner GitHub repository for separate updates and deployment.',
