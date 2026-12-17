@@ -1,0 +1,47 @@
+/* Official Abatement Technologies visual system: navy, red, dark grey, light grey.
+   Kept separate from the original styles so revisions and rollback are simple.
+   The PPM4 firmware simulation keeps its genuine screen palette. */
+:root{
+  --at-navy:#002C5C;
+  --at-red:#CF0A2C;
+  --at-dark-grey:#404041;
+  --at-light-grey:#E6E7E8;
+  --bg:#f7f8f9;
+  --surface:#ffffff;
+  --surface-strong:#002C5C;
+  --text:#273442;
+  --muted:#586470;
+  --line:#d5d9df;
+  --accent:#CF0A2C;
+  --accent-dark:#ab0824;
+  --accent-soft:#fbe9ed;
+  --brand-black:#002C5C;
+  --shadow:0 20px 55px rgba(0,44,92,.12);
+}
+body{background:linear-gradient(130deg,#f9fafb 0%,#E6E7E8 100%)}
+.topbar{border-bottom:3px solid var(--at-red)}
+.button.primary,.brand-icon{background:linear-gradient(135deg,#CF0A2C,#a10823);color:white;box-shadow:0 8px 23px rgba(207,10,44,.18)}
+.button.secondary{color:var(--at-navy);border-color:#ccd4dd}
+.eyebrow,.section-heading .eyebrow{color:var(--at-red)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--at-red);outline-offset:2px}
+.hero-card h1,.section-heading h2{color:var(--at-navy)}
+.app-version-pill{border-color:#9caec2}
+/* Dark mode: preserve accessible light text on the official navy base. */
+html[data-theme='dark']{
+  --bg:#061a32;
+  --surface:#0d2e54;
+  --surface-strong:#e6e7e8;
+  --text:#f2f4f7;
+  --muted:#c7d1de;
+  --line:#3b587a;
+  --accent:#f33a58;
+  --accent-dark:#CF0A2C;
+  --accent-soft:#412838;
+  --brand-black:#e6e7e8;
+}
+html[data-theme='dark'] body{background:linear-gradient(135deg,#081a32,#002C5C 88%);color:var(--text)}
+html[data-theme='dark'] .topbar{border-bottom:3px solid var(--at-red)}
+html[data-theme='dark'] .hero-card h1,
+html[data-theme='dark'] .section-heading h2{color:#f5f6f8}
+html[data-theme='dark'] .button.primary{background:linear-gradient(135deg,#CF0A2C,#99071e);color:#fff}
+html[data-theme='dark'] .button.secondary{background:#183a64;color:#f5f5f6;border-color:#47678b}
