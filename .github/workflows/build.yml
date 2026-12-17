@@ -1,7 +1,7 @@
 name: MonSuite build
 on:
   push:
-    branches: [main, feature-monsuite-academy-ppm4-simulator]
+    branches: [main, release-academy-ppm4-manual-brand-2026-12-17]
   workflow_dispatch:
 jobs:
   build:
