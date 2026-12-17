@@ -26,13 +26,31 @@ body{background:linear-gradient(145deg,#002C5C 0%,#001d3d 70%,#404041 100%)}
 .hardware{border-color:#c08a06}
 :focus-visible{outline-color:var(--at-red)}
 
+.wifi-form .is-hidden{display:none}.wifi-form .options-row{margin:13px auto}.wifi-form .options-row select{background:#eef6fc;color:#16324c;border:1px solid #819fb8;border-radius:2px;padding:8px;font-size:17px;min-width:215px}.wifi-form .options-row input[type=checkbox]{height:25px;width:25px;accent-color:#209bf1}.wifi-form .screen-note{font-size:12px;color:#56758b;margin-top:10px}
+
+.dip-label{color:#cbdbe9!important;font-size:10px!important;margin-top:5px!important}.device-extras .port-item select{font-size:11px;max-width:125px}.lab-toggles{display:flex;gap:12px;flex-wrap:wrap}.lab-toggles label{display:flex;align-items:center;gap:6px;color:#e9f3fd;font-size:12px}.lab-toggles input{accent-color:#CF0A2C}.room-card .room-value.unavailable{color:#63819b}.room-card .room-info .unavailable{opacity:.65}.sleeping-screen{height:100%;display:flex;align-items:center;justify-content:center;background:#16232d;color:#9ab7cb;flex-direction:column;gap:18px;cursor:pointer}.screen-centre .alarm-mute{margin:16px}.simple-status{color:#365979;font-size:18px;padding:12px}.screen-centre .screen-note{max-width:560px}.pressure-meter .fill{transition:height .25s}.lab-message{font-size:11px;color:#d6e8f1}.room-card.red{border-color:#d12f3c!important}.room-card.yellow{border-color:#e9b328!important}.room-card.blue{border-color:#2388db!important}.room-card.green{border-color:#3bb777!important}
+.room-value.font-small{font-size:42px!important}.room-value.font-medium{font-size:60px!important}
+
+.home-grid.room-single{grid-template-columns:minmax(0,1fr)}
+.room-single .room-label,.room-single .room-value{width:calc(100% - 165px);text-align:center;max-width:580px}
+.room-single .room-value{font-size:82px;justify-content:center}
+.room-single .room-value.font-medium{font-size:68px!important}
+.room-single .room-value.font-small{font-size:48px!important}
+.room-single .room-info{left:24px;bottom:28px;font-size:18px}
+.room-single .pressure-meter{right:55px;width:85px;top:45px;bottom:40px}
+.room-single .meter-label{right:12px}
+.room-caption[data-do]{cursor:pointer}
+.room-caption[data-do]:hover{text-decoration:underline}
+.room-type-controls{margin-bottom:13px}.room-type-controls select{margin-left:8px;background:#173d65;border:1px solid #678baa;color:white;padding:6px;border-radius:5px}.room-type-controls label{font-size:11px}
+.extra-limits{overflow-y:auto;max-height:365px}.extra-limits-row{display:flex;align-items:center;gap:10px;margin:4px 0;padding:4px 5px;border-bottom:1px solid #adc2d3;font-size:12px}.extra-limits-row>b{flex:1;min-width:130px}.extra-limits-row span{display:flex;align-items:center;gap:5px}.extra-limits-row button{min-width:65px;background:#c7e6fa;border:1px solid #84adc8;padding:5px;color:#163c5b}.extra-limits .form-actions{margin-top:9px}.extra-limits .form-actions .bluebutton{font-size:12px}.sensor-test-input{display:grid;grid-template-columns:1fr 100px;gap:10px;align-items:center;margin:8px 0;font-size:12px}.sensor-test-input input{min-width:0;padding:7px;background:#eef6fb;color:#002C5C;border:1px solid #6c88a3;border-radius:4px}
 </style></head><body>
-<div class="layout"><div class="instrument-zone"><div class="hardware"><div class="panel"><div class="screen-wrap"><div class="screen-frame"><div class="screen-scaler" id="screen-scaler"><div class="device-screen" id="device-screen"></div></div></div><aside class="device-extras" aria-label="PPM4 connectors"><div class="hardware-title">ABATEMENT<br>TECHNOLOGIES<br><small>PPM4</small></div><div class="portblock"><div class="port-item"><label>REFERENCE</label><div class="port-hole" id="ref-hole"></div><select id="ref-line" aria-label="Reference port tubing"><option value="corridor">Corridor</option><option value="room1">Room 1</option><option value="room2">Room 2</option><option value="open">Open / vented</option></select></div><div class="port-item"><label>ROOM</label><div class="port-hole" id="room-hole"></div><select id="room-line" aria-label="Room port tubing"><option value="room1">Room 1</option><option value="room2">Room 2</option><option value="corridor">Corridor</option><option value="open">Open / vented</option></select></div></div><div class="portblock"><div class="port-item"><label>EXP. 1</label><div class="ethernet-hole"></div><select id="exp1"><option value="">Disconnected</option><option value="temperature">Temp / RH</option><option value="pressure">Pressure</option><option value="particle">Particle</option><option value="velocity">ACH / Velocity</option></select></div><div class="port-item"><label>EXP. 2</label><div class="ethernet-hole"></div><select id="exp2"><option value="">Disconnected</option><option value="temperature">Temp / RH</option><option value="pressure">Pressure</option><option value="particle">Particle</option><option value="velocity">ACH / Velocity</option></select></div></div></aside></div><div class="hardware-bottom"><div class="usb-unit"><small>USB</small><div class="usb-hole"></div></div><div class="bms-unit"><small>BMS</small><div class="bms-hole"></div></div><div class="power-unit"><small>ON/OFF</small><button class="power-dot" id="power-switch" title="Power button"></button></div><div class="power-unit"><small>PWR BAT.</small><span class="power-led"></span></div></div></div></div><div class="legend"><span><i style="border-color:#2188d9"></i>Unoccupied</span><span><i style="border-color:#3bb777"></i>Within limit</span><span><i style="border-color:#eeb324"></i>Out of range (delay)</span><span><i style="border-color:#ce3027"></i>Alarm active</span></div><div class="toast" id="toast" role="status">Tap the gear icon to explore the actual PPM4 menu structure. This is a training simulation.</div></div>
+<div class="layout"><div class="instrument-zone"><div class="hardware"><div class="panel"><div class="screen-wrap"><div class="screen-frame"><div class="screen-scaler" id="screen-scaler"><div class="device-screen" id="device-screen"></div></div></div><aside class="device-extras" aria-label="PPM4 connectors"><div class="hardware-title">ABATEMENT<br>TECHNOLOGIES<br><small>PPM4</small></div><div class="portblock"><div class="port-item"><label>REFERENCE</label><div class="port-hole" id="ref-hole"></div><select id="ref-line" aria-label="Reference port tubing"><option value="corridor">Corridor</option><option value="room1">Room 1</option><option value="room2">Room 2</option><option value="open">Open / vented</option></select></div><div class="port-item"><label>ROOM</label><div class="port-hole" id="room-hole"></div><select id="room-line" aria-label="Room port tubing"><option value="room1">Room 1</option><option value="room2">Room 2</option><option value="corridor">Corridor</option><option value="open">Open / vented</option></select></div></div><div class="portblock"><div class="port-item"><label>EXP. 1</label><div class="ethernet-hole"></div><select id="exp1"><option value="">Disconnected</option><option value="temperature">Temp / RH</option><option value="pressure">Pressure</option><option value="particle">Particle</option><option value="velocity">ACH / Velocity</option><option value="cellular">Cellular</option></select><small class="dip-label">DIP 4 / Room</small><select id="exp1-room" aria-label="Expansion 1 module room DIP 4"><option value="0">Room 1 (OFF)</option><option value="1">Room 2 (ON)</option></select><small class="dip-label">DIP 1 / Sensor</small><select id="exp1-slot" aria-label="Expansion 1 module slot DIP 1"><option value="0">Sensor 1 (OFF)</option><option value="1">Sensor 2 (ON)</option></select></div><div class="port-item"><label>EXP. 2</label><div class="ethernet-hole"></div><select id="exp2"><option value="">Disconnected</option><option value="temperature">Temp / RH</option><option value="pressure">Pressure</option><option value="particle">Particle</option><option value="velocity">ACH / Velocity</option><option value="cellular">Cellular</option></select><small class="dip-label">DIP 4 / Room</small><select id="exp2-room" aria-label="Expansion 2 module room DIP 4"><option value="0">Room 1 (OFF)</option><option value="1" selected>Room 2 (ON)</option></select><small class="dip-label">DIP 1 / Sensor</small><select id="exp2-slot" aria-label="Expansion 2 module slot DIP 1"><option value="0">Sensor 1 (OFF)</option><option value="1">Sensor 2 (ON)</option></select></div></div></aside></div><div class="hardware-bottom"><div class="usb-unit"><small>USB</small><div class="usb-hole"></div></div><div class="bms-unit"><small>BMS</small><div class="bms-hole"></div></div><div class="power-unit"><small>ON/OFF</small><button class="power-dot" id="power-switch" title="Power button"></button></div><div class="power-unit"><small>PWR BAT.</small><span class="power-led"></span></div></div></div></div><div class="legend"><span><i style="border-color:#2188d9"></i>Unoccupied</span><span><i style="border-color:#3bb777"></i>Within limit</span><span><i style="border-color:#eeb324"></i>Out of range (delay)</span><span><i style="border-color:#ce3027"></i>Alarm active</span></div><div class="toast" id="toast" role="status">Tap the gear icon to explore the actual PPM4 menu structure. This is a training simulation.</div></div>
 <div class="lab">
 <section class="card"><div class="row-split"><h2>Pressure test bench</h2><b class="tiny">SIMULATED CONDITIONS</b></div><p>Use these controls outside the instrument to change the simulated room pressure. ROOM and REF tubing connections on the PPM4 determine what the display reads.</p><div class="room-diagram"><div>ROOM 1<small>Filtered extraction →</small></div><div>HEPA / AIR SCRUBBER<small>Air pulled out and cleaned</small></div><div>CORRIDOR<small>Reference pressure</small></div></div><div class="row-split"><span class="tiny">Room 1 relative to corridor</span><strong class="lab-value" id="lab-pressure">−0.0100 inWC</strong></div><div class="control-row"><button id="decrease">− DOWN<br><small>More negative</small></button><button id="equalize" class="muted">Equalize</button><button id="increase">+ UP<br><small>More positive</small></button></div><div class="row-split" style="margin-top:12px"><span class="tiny">Room 2 pressure (independent)</span><strong id="lab-pressure2">0.0000 inWC</strong></div><div class="control-row"><button id="decrease2">− Room 2</button><button id="equalize2" class="muted">Equalize</button><button id="increase2">+ Room 2</button></div><p class="tiny">Each press adjusts pressure by 0.0010 inWC (≈0.249 Pa). Normal negative-pressure example: ROOM → Room 1, REF → corridor. If both ports are open to the same atmosphere, the differential approaches zero.</p><div class="mini-status"><div><span>ROOM fitting</span><b id="room-summary">Room 1</b></div><div><span>REF fitting</span><b id="ref-summary">Corridor</b></div><div><span>Sensor offset</span><b id="offset-summary">Unknown</b></div><div><span>Pressure state</span><b id="pressure-summary">Monitoring</b></div></div></section>
 <section class="card"><h2>Guided Academy practice</h2><p>Free play is always available. Pick a task and use Hint to highlight the exact interface control needed.</p><select id="task-select" style="width:100%"><option value="">Free play</option><option value="job">Change job number to TRAIN204</option><option value="room">Set Room 1 to Unoccupied</option><option value="zero">Zero calibration with both ports vented</option><option value="pressure">Reach −0.0200 inWC in Room 1</option><option value="alarm">Set Sensor 1 low-pressure alarm to −5.000 Pa</option><option value="module">Enable temperature sensor 1 for Room 1</option></select><div id="task-body" style="margin:11px 0"></div><div class="control-row"><button id="hint">Show hint</button><button id="check">Check task</button><button id="next-task">Next task</button></div><div class="mini-status"><div><span>Completed tasks</span><b id="completed">0 / 6</b></div><div><span>Mode</span><b>Device sandbox</b></div></div></section>
-<section class="card"><h2>Lab controls</h2><div class="control-row"><button id="randomize">Randomize sensor offset</button><button id="reset">Reset all settings</button></div><p>The calibration exercise models a randomized zero offset. The PPM4 simulator will require the ports to be equalized before calibrating.</p><div class="note-unsafe">Training only. No actual network, cloud account, BACnet, USB firmware update, or physical pressure monitor is connected. Menu values are local simulations.</div></section>
-<section class="card"><h2>Reference accuracy</h2><p><b>Screen styling:</b> matched to supplied photos: 800×480, purple-grey status header, blue footer, pale blue background, centered gradient-blue buttons, grid checkboxes and on-screen keypads.</p><p><b>Menu structure:</b> transcribed from the PPM4 Owner's Manual, Section 5 (p. 16). Sensor configuration follows pp. 22–24; the alarm colors and thresholds reflect your field photos and explanations.</p><p class="tiny">Some detailed submenu option formats are not photographed in the manual. Where no exact submenu screenshot was available, the controls use the observed PPM4 visual system rather than claiming firmware-perfect details.</p></section>
+<section class="card"><h2>Lab controls</h2><div class="lab-toggles room-type-controls"><label>Room 1 containment goal <select id="polarity1"><option value="Negative">Negative pressure</option><option value="Positive">Positive pressure</option></select></label><label>Room 2 containment goal <select id="polarity2"><option value="Negative">Negative pressure</option><option value="Positive">Positive pressure</option></select></label></div><div class="lab-toggles"><label><input type="checkbox" id="charger" checked> AC charger connected</label><label><input type="checkbox" id="usb-drive"> USB flash drive inserted</label><label><input type="checkbox" id="external-vented"> External pressure module ports vented for zero calibration</label></div><p class="tiny">DIP 1 OFF = Sensor 1 / ON = Sensor 2; DIP 4 OFF = Room 1 / ON = Room 2. Assign them beneath the expansion jacks above. Wi-Fi and BACnet are simulated only.</p><div class="control-row"><button id="randomize">Randomize sensor offset</button><button id="knock-case">Knock case</button><button id="reset">Reset all settings</button></div><p>Zero calibration takes 16 simulated samples and uses their average as the new zero. Readings may fluctuate around 0.0000 after zeroing. This is not a traceable calibration or certification.</p><div class="note-unsafe">Training only. No actual network, cloud account, BACnet, USB firmware update, or physical pressure monitor is connected. Menu values are local simulations.</div></section>
+<section class="card sensor-test-card"><h2>Additional sensor test signals</h2><p>Adjust simulated input measurements to exercise individual high/low alarm settings. A matching module and software enablement are still required.</p><div id="sensor-test-controls"></div></section>
+<section class="card"><h2>Reference accuracy</h2><p><b>Screen styling:</b> matched to supplied photos: 800×480, purple-grey status header, blue footer, pale blue background, centered gradient-blue buttons, grid checkboxes and on-screen keypads.</p><p><b>Settings:</b> saved only to this browser's local storage; no database or real network access. Wi-Fi demo passwords are never stored.</p><p><b>Menu structure:</b> audited against all 39 branches from the PPM4 Owner's Manual, Section 5 (p. 16). Sensor configuration follows pp. 22–24; the alarm colors and thresholds reflect your field photos and explanations.</p><p class="tiny">Some detailed submenu option formats are not photographed in the manual. Where no exact submenu screenshot was available, the controls use the observed PPM4 visual system rather than claiming firmware-perfect details.</p></section>
 </div></div>
 <script>
 'use strict';
@@ -42,17 +60,87 @@ const fmt=(v,d=4)=>Number(v).toFixed(d);
 const toPa = v=>v*249.0889, toWC=v=>v/249.0889;
 const labels={room1:'Room 1',room2:'Room 2',corridor:'Corridor',open:'Open / vented'};
 const names={temperature:'Temperature',pressure:'Pressure',humidity:'Humidity',particle:'Particle Count',velocity:'ACH'};
-const newRoom = i=>({name:'ROOM '+i,occupied:true,polarity:'Negative',alarmPoint:0,pressure:i===1?-.010:0,offset:randomOffset(),badSince:null,alarmAcknowledged:false,sensors:Array.from({length:2},()=>({pressure:true,temperature:false,humidity:false,particle:false,velocity:false})),sensorAlarm:[true,false],trigger:{low:[-0.049,-0.049],high:[0.049,0.049]}});
+// Additional channel limits are configurable per room, sensor slot and measurement type.
+// Null means no threshold has been set: the lab must not invent factory alarm limits.
+const NON_PRESSURE_TYPES=['temperature','humidity','particle','velocity'];
+const SENSOR_UNITS={temperature:'°C',humidity:'%RH',particle:'particles',velocity:'m/s'};
+const freshSensorLimits=()=>Object.fromEntries(NON_PRESSURE_TYPES.map(k=>[k,{low:[null,null],high:[null,null]}]));
+const newRoom = i=>({name:'ROOM '+i,occupied:true,polarity:'Negative',alarmPoint:0,pressure:i===1?-.010:0,offset:randomOffset(),calibrated:false,lastNoise:0,badSince:null,alarmAcknowledged:false,sensors:Array.from({length:2},(_,slot)=>({pressure:i===1&&slot===0,temperature:false,humidity:false,particle:false,velocity:false})),sensorAlarm:[{pressure:true,temperature:false,humidity:false,particle:false,velocity:false},{pressure:false,temperature:false,humidity:false,particle:false,velocity:false}],trigger:{low:[0,0],high:[0,0]},sensorLimits:freshSensorLimits()});
 function randomOffset(){return (Math.random()-.5)*.004;}
-function stateFactory(){return {job:'55555',room:[newRoom(1),newRoom(2)],selectedRoom:0,view:'home',stack:[],unit:'Pa',status:'on',menuLock:false,edit:null,draft:'',recordLocal:true,recordCloud:false,recordInterval:60,cloudInterval:60,altitude:1000,displayMin:-.1,displayMax:.1,alarmDelay:5,alarmSilence:60,audible:true,beep:true,screenTimeout:60,autoLock:0,brightness:80,fontSize:'Large',language:'English',batteryMode:false,knock:true,passwordEnabled:false,password:'',wifi:false,ssid:'',wifiIP:'192.168.1.100',bacnet:false,baudRate:38400,mac:3,object:100,masters:127,cellular:false,cloudUser:'',cloudPass:'',usbInserted:false,firmware:'SIM-TRAINING',history:[],totalSeconds:0,simClock:new Date(),calibrateAfter:false,calibrated:false,toast:'',tasksDone:new Set(),taskId:'',showHint:false,scale:1,activeAlarm:false};}
-let S=stateFactory();
+function stateFactory(){return {job:'55555',room:[newRoom(1),newRoom(2)],selectedRoom:0,view:'home',stack:[],unit:'Pa',status:'on',menuLock:false,edit:null,draft:'',recordLocal:true,recordCloud:false,recordInterval:60,cloudInterval:60,altitude:1000,displayMin:-.1,displayMax:.1,alarmDelay:5,alarmSilence:60,audible:true,beep:true,screenTimeout:60,autoLock:0,brightness:80,fontSize:'Large',language:'English',batteryMode:false,knock:true,passwordEnabled:false,password:'',wifi:false,ssid:'',wifiPassword:'',wifiHidden:false,wifiConnection:'disconnected',wifiLastError:'',wifiIP:'',wifiGateway:'',bacnet:false,baudRate:38400,mac:3,object:100,masters:127,cellular:false,cloudUser:'',cloudPass:'',usbInserted:false,firmware:'2.4 (reference)',history:[],totalSeconds:0,simClock:new Date(),calibrateAfter:false,calibrated:false,toast:'',tasksDone:new Set(),taskId:'',showHint:false,scale:1,activeAlarm:false,result:null,pendingOccupied:null,pendingTriggers:null,chargerConnected:true,usbInserted:false,expConnections:[{type:'',room:0,slot:0},{type:'',room:1,slot:0}],lastActivity:Date.now(),sleeping:false,clockOffsetMs:0,passwordConfirm:'',passwordStep:'',passwordUnlock:false,lastLoggedAt:Date.now(),wasAlarm:false,sensorTest:{},pendingSensorLimits:null};}
+const STORAGE_KEY='ppm4-academy-settings-v3';
+const LEGACY_STORAGE_KEY='ppm4-academy-settings-v2';
+const DEMO_NETWORKS=['Working WiFi','Not Working WiFi','Training Guest'];
+function isEnabled(q){return q.sensors.some(slot=>Object.values(slot).some(Boolean));}
+function enforceBuiltInPressure(){
+  // This channel cannot be unplugged or disabled in firmware.
+  if(S?.room?.[0]?.sensors?.[0])S.room[0].sensors[0].pressure=true;
+  if(S?.room?.[0]?.sensorAlarm?.[0] && S.room[0].sensorAlarm[0].pressure===undefined)S.room[0].sensorAlarm[0].pressure=true;
+}
+function extraSample(room,slot,type){
+  const k=room+':'+slot+':'+type;
+  if(Object.prototype.hasOwnProperty.call(S.sensorTest||{},k))return Number(S.sensorTest[k]);
+  const base={temperature:21.4,humidity:48,particle:125,velocity:0.42}[type];
+  return base+(type==='particle'?room*20+slot*13:room*(type==='humidity'?2:.25)+slot*(type==='humidity'?1:.1));
+}
+function extraViolation(q,room,slot,type){
+  if(!q.occupied || !q.sensorAlarm[slot]?.[type] || !q.sensors[slot]?.[type] || !sensorPresent(room,slot,type))return false;
+  const v=extraSample(room,slot,type),bound=q.sensorLimits?.[type];
+  return !!bound && ((bound.low[slot]!==null&&v<bound.low[slot]) || (bound.high[slot]!==null&&v>bound.high[slot]));
+}
+function activeRooms(){return S.room.map((q,i)=>({q,i})).filter(({q})=>isEnabled(q));}
+function persist(){try{
+  const saved={job:S.job,room:S.room.map(q=>({...q,badSince:null,alarmAcknowledged:false,offset:q.calibrated?q.offset:0,lastNoise:0})),unit:S.unit,
+  recordLocal:S.recordLocal,recordCloud:S.recordCloud,recordInterval:S.recordInterval,cloudInterval:S.cloudInterval,
+  altitude:S.altitude,displayMin:S.displayMin,displayMax:S.displayMax,alarmDelay:S.alarmDelay,alarmSilence:S.alarmSilence,
+  audible:S.audible,beep:S.beep,screenTimeout:S.screenTimeout,autoLock:S.autoLock,brightness:S.brightness,
+  fontSize:S.fontSize,language:S.language,batteryMode:S.batteryMode,knock:S.knock,
+  wifi:S.wifi,ssid:S.ssid,wifiHidden:S.wifiHidden,wifiConnection:S.wifiConnection,wifiIP:S.wifiIP,
+  wifiGateway:S.wifiGateway,bacnet:S.bacnet,baudRate:S.baudRate,mac:S.mac,object:S.object,masters:S.masters,
+  cellular:S.cellular,history:S.history.slice(0,200),calibrated:S.calibrated,tasksDone:[...S.tasksDone],
+  expConnections:S.expConnections,chargerConnected:S.chargerConnected,clockOffsetMs:S.clockOffsetMs,sensorTest:S.sensorTest,
+  tubing:{room:$('room-line').value,ref:$('ref-line').value}};
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));
+}catch(e){/* browser privacy settings may block storage */}}
+function restore(){try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||localStorage.getItem(LEGACY_STORAGE_KEY)||'null');
+  if(!saved||!Array.isArray(saved.room)||saved.room.length!==2)return null;
+  const fresh=stateFactory();
+  const allowed=['job','unit','recordLocal','recordCloud','recordInterval','cloudInterval','altitude','displayMin','displayMax',
+    'alarmDelay','alarmSilence','audible','beep','screenTimeout','autoLock','brightness','fontSize','language','batteryMode',
+    'knock','wifi','ssid','wifiHidden','wifiConnection','wifiIP','wifiGateway','bacnet','baudRate','mac','object',
+    'masters','cellular','history','calibrated','chargerConnected','clockOffsetMs','sensorTest'];
+  for(const key of allowed)if(Object.prototype.hasOwnProperty.call(saved,key))fresh[key]=saved[key];
+  fresh.room=saved.room.map((q,i)=>({...newRoom(i+1),...q,offset:q.calibrated?Number(q.offset||0):randomOffset(),lastNoise:0,badSince:null,alarmAcknowledged:false,
+    sensors:[0,1].map(j=>({...newRoom(i+1).sensors[j],...(q.sensors?.[j]||{})})),
+    sensorAlarm:[0,1].map(j=>{const val=q.sensorAlarm?.[j];return {...newRoom(i+1).sensorAlarm[j],...(typeof val==='boolean'?{pressure:val}:val||{})};}),
+    sensorLimits:Object.fromEntries(NON_PRESSURE_TYPES.map(k=>[k,{low:[0,1].map(j=>Number.isFinite(q.sensorLimits?.[k]?.low?.[j])?q.sensorLimits[k].low[j]:null),high:[0,1].map(j=>Number.isFinite(q.sensorLimits?.[k]?.high?.[j])?q.sensorLimits[k].high[j]:null)}])),
+    trigger:{low:[0,1].map(j=>Number.isFinite(q.trigger?.low?.[j])&&toPa(q.trigger.low[j])>=-9.960 ? q.trigger.low[j]:newRoom(i+1).trigger.low[j]),
+      high:[0,1].map(j=>Number.isFinite(q.trigger?.high?.[j])&&toPa(q.trigger.high[j])<=9.960 ? q.trigger.high[j]:newRoom(i+1).trigger.high[j])}}));
+  fresh.tasksDone=new Set(Array.isArray(saved.tasksDone)?saved.tasksDone:[]);
+  fresh.wifiConnection=(fresh.wifi&&saved.wifiConnection==='connected')?'connected':'disconnected';
+  fresh.wifiPassword='';fresh.cloudPass='';fresh.password='';fresh.passwordEnabled=false;
+  fresh.expConnections=Array.isArray(saved.expConnections)&&saved.expConnections.length===2?saved.expConnections:fresh.expConnections;
+  fresh.tubing=saved.tubing || {room:'room1',ref:'corridor'};
+  fresh.lastActivity=Date.now();fresh.sleeping=false;
+  return fresh;
+}catch{return null;}}
+let S=restore()||stateFactory();
+enforceBuiltInPressure();
+if(S.tubing){$('room-line').value=S.tubing.room||'room1';$('ref-line').value=S.tubing.ref||'corridor';}
+for(let i=0;i<2;i++){const c=S.expConnections[i]||{};$('exp'+(i+1)).value=c.type||'';$('exp'+(i+1)+'-room').value=String(c.room??i);$('exp'+(i+1)+'-slot').value=String(c.slot??0);}
+$('charger').checked=!!S.chargerConnected; $('polarity1').value=S.room[0].polarity;$('polarity2').value=S.room[1].polarity;
+
+function result(ok,message,kind='general'){S.result={ok,message,kind,returnView:S.view};S.view='operation-result';say(message);render();}
+function resultView(){const ok=S.result?.ok,kind=S.result?.kind;return `<div class="screen-centre cal-screen"><div class="big-symbol ${ok?'success':''}">${ok?'✓':'✕'}</div><p style="text-align:center;font-weight:800">${kind==='wifi'?(ok?'Success':'Failed'):ok?'Success':'Failed'}</p><p style="text-align:center">${esc(S.result?.message||'No status')}</p>${btn('ACCEPT','ack-result')}</div>`;}
+
 function log(message){S.history.unshift({date:new Date().toLocaleDateString(),time:new Date().toLocaleTimeString(),job:S.job,event:message});if(S.history.length>200)S.history.pop();}
 function say(message){$('toast').textContent=message;}
-function setView(id){S.view=id;if(id!=='editor')S.edit=null;render();}
+function setView(id){S.view=id;if(id!=='editor')S.edit=null;S.lastActivity=Date.now();S.sleeping=false;render();}
 function go(id){S.stack.push(S.view);setView(id);}
 function back(){setView(S.stack.pop()||'home');}
 function home(){S.stack=[];setView('home');}
-function selectRoom(i){S.selectedRoom=i;go('room-tools');}
+function selectRoom(i){S.selectedRoom=i;S.pendingTriggers=null;S.pendingSensorLimits=null;go('room-tools');}
 function r(){return S.room[S.selectedRoom];}
 function renderMenu(labels,act,extra=''){return `<div class="screen-centre"><div class="stack">${labels.map((x,i)=>`<button class="bluebutton ${S.showHint&&S.taskId===x.hint?'focus':''}" data-do="${act}" data-id="${esc(x.id)}">${esc(x.text)}</button>`).join('')}</div></div>${extra}`;}
 const b=(text,goTo,cls='')=>`<button class="bluebutton ${cls}" data-do="go" data-id="${esc(goTo)}">${esc(text)}</button>`;
@@ -60,7 +148,7 @@ const btn=(text,act,id='',cls='')=>`<button class="bluebutton ${cls}" data-do="$
 const corner=(act='back',text='BACK')=>`<div class="corner">${btn(text,act,'','small')}</div>`;
 const footerBtns=()=>`<div class="menu-right">${btn('BACK','back','','small')}</div>`;
 const centreButtons=(entries,opt='')=>`<div class="screen-centre"><div class="stack">${entries.map(e=>btn(e[0],e[1],e[2]||'')).join('')}</div></div>${opt}`;
-function menuMain(){return `<div class="menu-left">${[['ROOM SETTINGS','room-settings'],['PREFERENCES','preferences'],['COMMUNICATIONS','communications'],['DATA LOG','data-log'],['ADMINISTRATION','administration']].map(([label,id])=>b(label,id)).join('')}</div><div class="menu-contains"><b>CONTAINS:</b><div>FCC ID: 2AU49-DA16200MC</div><div>IC ID: 25650-DA16200MC</div></div>${corner('home','EXIT')}`;}
+function menuMain(){return `<div class="menu-left">${[['ROOM SETTINGS','room-settings'],['PREFERENCES','preferences'],['COMMUNICATIONS','communications'],['DATA LOG','data-log'],['ADMINISTRATION','administration']].map(([label,id])=>b(label,id)).join('')}</div>${S.activeAlarm?`<div class="alarm-mute">${btn('STOP ALARM','stop-alarm','','small danger')}</div>`:''}<div class="menu-contains"><b>CONTAINS:</b><div>FCC ID: 2AU49-DA16200MC</div><div>IC ID: 25650-DA16200MC</div></div>${corner('home','EXIT')}`;}
 const menus={
  'room-settings':[['ROOM 1','pick-room','0'],['ROOM 2','pick-room','1']],
  'room-tools':[['ROOM STATUS','room-status'],['CALIBRATE','cal-confirm'],['ROOM NAME','room-name'],['SENSOR SETTINGS','sensor-settings']],
@@ -70,101 +158,335 @@ const menus={
  'options':[['SOUND','sound'],['DISPLAY','display'],['KNOCK SENSOR','knock'],['BATTERY MODE','battery']],
  'display':[['SCREEN TIMEOUT','timeout'],['AUTO LOCK','autolock'],['BRIGHTNESS','brightness'],['PRESSURE FONT SIZE','fontsize'],['LANGUAGES','languages']],
  'system':[['UPDATE FIRMWARE','update-firmware'],['UPDATE LANGUAGES','update-languages'],['SYSTEM INFORMATION','sysinfo']],
- 'sensor-settings':[['SENSOR ENABLE','sensor-enable'],['SENSOR ALARM','sensor-alarm'],['STATUS','sensor-status'],['ALARM TRIGGERS','alarm-triggers']],
+ 'sensor-settings':[['SENSOR ENABLE','sensor-enable'],['SENSOR ALARM STATUS','sensor-alarm'],['ALARM TRIGGERS','alarm-triggers']],
  'pref-alarms':[['ALARM SILENCE DURATION','silence'],['AUDIBLE ALARM','audible'],['ALARM DELAY','alarm-delay'],['ALARM TRIGGERS','alarm-triggers']],
  'recording':[['PRESSURE RECORDING INTERVAL','local-record'],['CLOUD RECORDING INTERVAL','cloud-record']],
  'bacnet':[['BACNET ENABLE','bacnet-enable'],['BACNET BAUD RATE','baud'],['BACNET MAC ADDRESS','mac'],['BACNET OBJECT INSTANCE','object'],['MAX MASTERS','masters']],
  'wifi':[['WIFI SETUP','wifi-setup'],['IP SETTINGS','ip-settings']],
  'cloud':[['LOGIN INFO','login-info']]
 };
-function statusFrame(i){let q=S.room[i];if(!q.occupied)return 'blue';if(isAlarm(q))return 'red';if(isBad(q))return 'yellow';return 'green';}
-function observed(q){let c=q.pressure+q.offset; if($('room-line').value==='open'&&$('ref-line').value==='open'&&q===S.room[0])return q.offset;
-if(q===S.room[0]){
- const points={room1:S.room[0].pressure,room2:S.room[1].pressure,corridor:0,open:0};
- return points[$('room-line').value]-points[$('ref-line').value]+q.offset;
-}return c;
+function configuredSensor(q,type,slot){return !!q.sensors?.[slot]?.[type];}
+function hasConnectedModule(room,slot,type){
+  return S.expConnections.some(c=>c.type && Number(c.room)===room && Number(c.slot)===slot &&
+    (c.type===type || (c.type==='temperature' && type==='humidity')));
 }
-function isBad(q){return q.polarity==='Negative'?observed(q)>q.alarmPoint:observed(q)<q.alarmPoint;}
-function isAlarm(q){return q.occupied&&isBad(q)&&q.badSince!==null&&Date.now()-q.badSince>=S.alarmDelay*1000;}
-function tickAlarm(){for(const q of S.room){if(q.occupied&&isBad(q)){if(q.badSince===null)q.badSince=Date.now();}else{q.badSince=null;q.alarmAcknowledged=false;}}}
-function roomCard(q,i){let status=statusFrame(i);let val=observed(q);let p= Math.max(0,Math.min(100,50+val/.1*50));return `<div class="room-card ${status}"><div class="room-caption">${esc(q.name)}</div><div class="room-label">PRESSURE READING</div><div class="room-value">${S.unit==='Pa'?fmt(toPa(val),3):fmt(val,4)}<small>${S.unit}</small></div><div class="room-info">${['T1','H1','C1','V1'].map(n=>`<div>R${i+1} ${n}: ----</div>`).join('')}</div><div class="pressure-meter ${status}"><div class="fill" style="height:${p}%"></div></div><div class="meter-label max">${S.unit==='Pa'?'24.884':'0.1000'}</div><div class="meter-label min">${S.unit==='Pa'?'-24.884':'-0.1000'}</div></div>`;}
-function homeScreen(){let both=S.room.some((x,i)=>i===1&&x.occupied)||S.room[1].sensors.some(s=>Object.values(s).some(Boolean));return `<div class="home-grid ${both?'':'room-single'}">${roomCard(S.room[0],0)}${both?roomCard(S.room[1],1):''}</div>`;}
-function systemTop(){return `<div class="status-top"><button data-do="edit" data-id="job" title="Set job number">_${esc(S.job)}</button><span class="battery">▣ϟ</span><span class="warn">ⓧ<span class="signal">▂▄▆█</span></span><span class="warn">ⓧ<span style="color:#68d849;font-size:25px">◔</span></span><button data-do="go" data-id="main-menu" title="Menu settings">⚙</button></div>`;}
-function systemBottom(){return `<div class="status-bottom"><span>${new Date().toLocaleDateString('en-US',{month:'long',day:'2-digit',year:'numeric'}).toUpperCase()} ${new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</span><span class="logo">▦ABATEMENT<small>TECHNOLOGIES</small></span></div>`;}
-function editField(key,label,value,kind='number',options={}){S.stack.push(S.view);S.edit={key,label,kind,...options};S.draft=String(value??'');setView('editor');}
+function sensorPresent(room,slot,type){
+  if(type==='pressure'&&room===0&&slot===0)return true; // Built-in pressure transducer
+  return hasConnectedModule(room,slot,type);
+}
+function observed(q,slot=0){
+  const idx=S.room.indexOf(q), physical=q.pressure;
+  if(idx===0 && slot===0){
+    const points={room1:S.room[0].pressure,room2:S.room[1].pressure,corridor:0,open:0};
+    return points[$('room-line').value]-points[$('ref-line').value]+q.offset+(q.calibrated?(q.lastNoise||0):0);
+  }
+  return physical+q.offset+(q.calibrated?(q.lastNoise||0):0);
+}
+function pressureSample(q,i,slot){return configuredSensor(q,'pressure',slot) && sensorPresent(i,slot,'pressure') ? observed(q,slot) : null;}
+function pressureViolation(q,i,slot){
+  if(!q.occupied || !q.sensorAlarm[slot]?.pressure)return false;
+  const sample=pressureSample(q,i,slot);
+  if(sample===null)return false;
+  // The photographed firmware exposes separate low/high triggers per sensor.
+  // Either configured boundary can be exceeded, independent of room polarity.
+  // Both limits are evaluated; whether a room is intended for positive or negative
+  // containment does not disable either configured pressure boundary.
+  return sample<q.trigger.low[slot] || sample>q.trigger.high[slot];
+}
+function roomViolation(q,i){return [0,1].some(slot=>pressureViolation(q,i,slot)||NON_PRESSURE_TYPES.some(type=>extraViolation(q,i,slot,type)));}
+function statusFrame(i){const q=S.room[i];if(!q.occupied)return 'blue';if(isAlarm(q,i))return 'red';if(roomViolation(q,i))return 'yellow';return 'green';}
+function isBad(q){return roomViolation(q,S.room.indexOf(q));}
+function isAlarm(q,i=S.room.indexOf(q)){return q.occupied && roomViolation(q,i) && q.badSince!==null && Date.now()-q.badSince>=S.alarmDelay*1000;}
+function tickAlarm(){
+  if(S.status==='off')return;
+  for(let i=0;i<S.room.length;i++){
+    const q=S.room[i],bad=isEnabled(q)&&roomViolation(q,i);
+    if(bad && q.badSince===null){q.badSince=Date.now();log('ROOM '+(i+1)+' sensor pre-alarm (out of range)');}
+    if(q.alarmAcknowledged && q.alarmSilencedAt && Date.now()-q.alarmSilencedAt>Math.max(0,S.alarmSilence)*1000){q.alarmAcknowledged=false;q.alarmSilencedAt=null;}
+    if(!bad){if(q.badSince!==null)log('ROOM '+(i+1)+' sensor readings normal');q.badSince=null;q.alarmAcknowledged=false;q.alarmSilencedAt=null;}
+    if(bad && isAlarm(q,i) && !q.alarmEventRecorded){q.alarmEventRecorded=true;log('ROOM '+(i+1)+' sensor alarm: pressure '+fmt(observed(q),4)+' inWC');}
+    if(!bad)q.alarmEventRecorded=false;
+  }
+  // Pressure samples and archive events use inWC, including when display is set to Pa.
+  if(S.recordLocal && Date.now()-S.lastLoggedAt>=Math.max(1,Number(S.recordInterval))*1000){
+    activeRooms().forEach(({q,i})=>{if(q.sensors.some(slot=>slot.pressure))log('ROOM '+(i+1)+' PRESSURE INTERVAL '+fmt(observed(q),4)+' inWC');});
+    S.lastLoggedAt=Date.now();
+  }
+  if(S.passwordEnabled&&S.autoLock>0&&Date.now()-S.lastActivity>=S.autoLock*1000)S.passwordUnlock=false;
+  if(S.batteryMode&&!S.chargerConnected&&S.status==='on'&&Date.now()-S.lastActivity>=Math.max(1,Number(S.screenTimeout)||60)*1000)S.sleeping=true;
+}
+function roomCard(q,i){
+  const status=statusFrame(i),activePressure=q.sensors.map((slot,j)=>slot.pressure?j:-1).filter(j=>j>=0);
+  const firstSlot=activePressure[0]??0, sample=activePressure.length?pressureSample(q,i,firstSlot):null;
+  const meterValue=sample??0, p=clamp((meterValue-S.displayMin)/(S.displayMax-S.displayMin||1)*100,0,100);
+  const fields=[['temperature','T','°C',21.4],['humidity','H','%RH',48],['particle','C','particles',125],['velocity','V','m/s',.42]];
+  const readings=[];
+  q.sensors.forEach((slot,j)=>fields.forEach(([key,short,unit,base])=>{
+    if(!slot[key])return;
+    const linked=sensorPresent(i,j,key);
+    const raw=fmt(extraSample(i,j,key),key==='temperature'?1:key==='humidity'||key==='particle'?0:2);
+    readings.push(`<div class="${linked?'':'unavailable'}">R${i+1} ${short}${j+1}: ${linked?raw:'----'} ${linked?`<small>${unit}</small>`:''}</div>`);
+  }));
+  if(activePressure.length>1)readings.unshift(...activePressure.slice(1).map(slot=>`<div>R${i+1} P${slot+1}: ${pressureSample(q,i,slot)===null?'----':fmt(S.unit==='Pa'?toPa(pressureSample(q,i,slot)):pressureSample(q,i,slot),S.unit==='Pa'?3:4)}</div>`));
+  const value=sample===null?'-----':S.unit==='Pa'?fmt(toPa(sample),3):fmt(sample,4);
+  return `<div class="room-card ${status}"><div class="room-caption" data-do="edit-room-direct" data-id="${i}" title="Edit room name">${esc(q.name)}</div>`+
+   `${activePressure.length?`<div class="room-label">PRESSURE READING</div><div class="room-value ${sample===null?'unavailable':''} ${S.fontSize==='Small'?'font-small':S.fontSize==='Medium'?'font-medium':''}">${value}<small>${S.unit}</small></div>`:'<div class="room-label" style="margin-top:50px">ACTIVE SENSORS</div>'}`+
+   `<div class="room-info">${readings.join('')||(!activePressure.length?'<div>NO SENSOR READINGS</div>':'')}</div>`+
+   `${activePressure.length?`<div class="pressure-meter ${status}"><div class="fill" style="height:${p}%"></div></div><div class="meter-label max">${S.unit==='Pa'?fmt(toPa(S.displayMax),3):fmt(S.displayMax,4)}</div><div class="meter-label min">${S.unit==='Pa'?fmt(toPa(S.displayMin),3):fmt(S.displayMin,4)}</div>`:''}</div>`;
+}
+function clamp(v,min,max){return Math.min(max,Math.max(min,v));}
+function homeScreen(){const active=activeRooms();if(!active.length)return `<div class="screen-centre"><p class="screen-note">NO ROOM SENSORS ENABLED</p><p class="screen-note">ROOM SETTINGS → ROOM 1 / ROOM 2 → SENSOR SETTINGS → SENSOR ENABLE</p></div>`;return `<div class="home-grid ${active.length===1?'room-single':''}">${active.map(({q,i})=>roomCard(q,i)).join('')}</div>`;}
+function deviceNow(){return new Date(Date.now()+(Number(S.clockOffsetMs)||0));}
+function systemTop(){const connected=S.wifi&&S.wifiConnection==='connected';const cellularConnected=S.cellular&&S.expConnections.some(c=>c.type==='cellular');return `<div class="status-top"><button data-do="edit" data-id="job" title="Set job number">_${esc(S.job)}</button><span class="battery">▣${S.chargerConnected?'ϟ':''}</span><span class="warn">${cellularConnected?'':'ⓧ'}<span class="signal">▂▄▆█</span></span><span class="warn">${connected?'':'ⓧ'}<span style="color:${connected?'#6ff481':'#68d849'};font-size:25px">◔</span></span><button data-do="go" data-id="main-menu" title="Menu settings">⚙</button></div>`;}
+function systemBottom(){return `<div class="status-bottom"><span>${deviceNow().toLocaleDateString('en-US',{month:'long',day:'2-digit',year:'numeric'}).toUpperCase()} ${deviceNow().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</span><span class="logo">▦ABATEMENT<small>TECHNOLOGIES</small></span></div>`;}
+function editField(key,label,value,kind='number',options={}){S.stack.push(S.view);S.edit={key,label,kind,...options};S.draft=String(value??'');S.edit.pristine=true;setView('editor');}
 function editView(){let d=S.edit; if(!d)return `<div class="screen-centre">No active editor</div>`;let alpha=d.kind==='alpha';let keypad=alpha?
 `<div class="keyboard">${['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map(line=>`<div class="keyboard-line">${[...line].map(c=>`<button data-do="key" data-id="${c}">${c}</button>`).join('')}${line==='ZXCVBNM'?'<button class="action" data-do="key" data-id="⌫">⬅</button>':''}</div>`).join('')}<div class="keyboard-line"><button class="action" data-do="key" data-id="123">123</button><button class="space" data-do="key" data-id=" "></button><button class="action" data-do="save-edit">ACCEPT</button></div></div>`:
 `<div class="keyboard small-keyboard">${[['1','2','3'],['4','5','6'],['7','8','9'],['⬅','0','+/-']].map(row=>`<div class="keyboard-line">${row.map(v=>`<button data-do="key" data-id="${v}">${v}</button>`).join('')}</div>`).join('')}<div class="keyboard-line"><button class="action" data-do="key" data-id="ABC">ABC</button><button class="action" data-do="key" data-id=".">.</button></div></div>`;
 return `<div class="keyboard-screen"><div class="keyboard-heading"><span>${esc(d.label.toUpperCase())}:</span><span style="cursor:pointer" data-do="cancel-edit">CANCEL</span></div>${alpha?`<div class="keyboard-value">${esc(S.draft)}</div>${keypad}`:`${keypad}<div class="keypad-label">${esc(d.label.toUpperCase())}</div><div class="keypad-value">${esc(S.draft)} ${esc(d.suffix||'')}</div><div class="keypad-action">${btn('ACCEPT','save-edit','','small')}${btn('CANCEL','cancel-edit','','small secondary')}</div>`}</div>`;}
-function roomStatus(){return `<div class="screen-centre"><div class="stack">${btn('UNOCCUPIED','occupation','false',!r().occupied?'focus':'')}${btn('OCCUPIED','occupation','true',r().occupied?'focus':'')}</div></div><div class="corner" style="display:flex;gap:7px">${btn('CANCEL','back','','small secondary')}${btn('ACCEPT','back','','small')}</div>`;}
+function roomStatus(){const value=S.pendingOccupied===null?r().occupied:S.pendingOccupied;return `<div class="screen-centre"><div class="stack">${btn('UNOCCUPIED','choose-occupation','false',!value?'focus':'')}${btn('OCCUPIED','choose-occupation','true',value?'focus':'')}</div></div><div class="corner" style="display:flex;gap:7px">${btn('CANCEL','back','','small secondary')}${btn('ACCEPT','save-occupation','','small')}</div>`;}
 function yesNoConfig(name,value,key){return `<div class="screen-centre"><h3 class="form-title">${esc(name)}</h3><div class="stack">${btn('ENABLE','toggle',key+':true')}${btn('DISABLE','toggle',key+':false')}</div><p class="screen-note">Current: ${value?'Enabled':'Disabled'}</p></div>${corner()}`;}
-function sensorGrid(type){let ss=r().sensors;let rows=type==='sensor-enable'?[['PRESSURE SENSOR ENABLE','pressure'],['TEMPERATURE SENSOR ENABLE','temperature'],['HUMIDITY SENSOR ENABLE','humidity'],['PARTICLE COUNT SENSOR ENABLE','particle'],['ACH SENSOR ENABLE','velocity']]:[['SENSOR ALARM ENABLE','pressure']];return `<div class="grid-form"><div class="grid-table"><div class="hdr" style="text-align:left">SENSOR NUMBER</div><div class="hdr">1</div><div class="hdr">2</div>${rows.map(([label,key])=>`<div>${label}</div>${[0,1].map(i=>`<label><input type="checkbox" data-sensor="${type}" data-room="${S.selectedRoom}" data-slot="${i}" data-key="${key}" ${type==='sensor-enable'?ss[i][key]?'checked':'':r().sensorAlarm[i]?'checked':''}></label>`).join('')}`).join('')}</div><div class="form-actions">${btn('SUBMIT','save-sensors','','small')}${btn('CLOSE','back','','small secondary')}</div></div>`;}
-function alarmTriggers(){let cfg=r().trigger;let fields=[['S1 LOW PRESSURE ALARM','low',0],['S1 HIGH PRESSURE ALARM','high',0],['S2 LOW PRESSURE ALARM','low',1],['S2 HIGH PRESSURE ALARM','high',1]];return `<div class="alarm-list">${fields.map(([label,type,i])=>`<div class="alarm-form-line"><span>${label}</span><button class="alarm-value-button" data-do="edit-trigger" data-id="${type}:${i}">${fmt(toPa(cfg[type][i]),3)}</button><span>Pa</span></div>`).join('')}<div class="form-actions">${btn('SUBMIT','save-triggers','','small')}${btn('CLOSE','back','','small secondary')}</div></div>`;}
+function sensorGrid(type){let ss=r().sensors;let rows=type==='sensor-enable'?[['PRESSURE SENSOR ENABLE','pressure'],['TEMPERATURE SENSOR ENABLE','temperature'],['HUMIDITY SENSOR ENABLE','humidity'],['PARTICLE COUNT SENSOR ENABLE','particle'],['ACH SENSOR ENABLE','velocity']]:[['PRESSURE ALARM ENABLE','pressure'],['TEMPERATURE ALARM ENABLE','temperature'],['HUMIDITY ALARM ENABLE','humidity'],['PARTICLE COUNT ALARM ENABLE','particle'],['ACH ALARM ENABLE','velocity']];return `<div class="grid-form"><div class="grid-table"><div class="hdr" style="text-align:left">SENSOR NUMBER</div><div class="hdr">1</div><div class="hdr">2</div>${rows.map(([label,key])=>`<div>${label}</div>${[0,1].map(i=>`<label title="Sensor ${i+1} alarm setting"><input type="checkbox" data-sensor="${type}" data-room="${S.selectedRoom}" data-slot="${i}" data-key="${key}" ${type==='sensor-enable'&&S.selectedRoom===0&&i===0&&key==='pressure'?'checked disabled':type==='sensor-enable'?ss[i][key]?'checked':'':r().sensorAlarm[i]?.[key]?'checked':''}></label>`).join('')}`).join('')}</div>${type==='sensor-alarm'?'<p class="screen-note">Alarm status applies to enabled sensors. Pressure alarms respond to configured thresholds and delay. Additional enabled sensor alarms use configurable high/low limits per room and sensor number.</p>':''}<div class="form-actions">${btn('SUBMIT','save-sensors','','small')}${btn('CLOSE','back','','small secondary')}</div></div>`;}
+function alarmTriggers(){
+  const cfg=S.pendingTriggers || (S.pendingTriggers={low:[...r().trigger.low],high:[...r().trigger.high]});
+  const fields=[['S1 LOW PRESSURE ALARM','low',0],['S1 HIGH PRESSURE ALARM','high',0],['S2 LOW PRESSURE ALARM','low',1],['S2 HIGH PRESSURE ALARM','high',1]];
+  return `<div class="alarm-list">${fields.map(([label,type,i])=>`<div class="alarm-form-line"><span>${label}</span><button class="alarm-value-button" data-do="edit-trigger" data-id="${type}:${i}">${fmt(toPa(cfg[type][i]),3)}</button><span>Pa</span></div>`).join('')}<div class="form-actions">${btn('SUBMIT','save-triggers','','small')}${btn('OTHER SENSOR LIMITS','other-sensor-triggers','','small')}${btn('CLOSE','discard-triggers','','small secondary')}</div></div>`;
+}
+function additionalSensorTriggers(){
+ const cfg=S.pendingSensorLimits||(S.pendingSensorLimits=JSON.parse(JSON.stringify(r().sensorLimits)));
+ const configured=[];
+ NON_PRESSURE_TYPES.forEach(type=>[0,1].forEach(slot=>{
+   if(!r().sensors[slot]?.[type])return;
+   const limit=cfg[type];
+   configured.push(`<div class="extra-limits-row"><b>S${slot+1} ${esc(names[type])} (${SENSOR_UNITS[type]})</b><span>LOW <button data-do="edit-extra-trigger" data-id="${type}:${slot}:low">${limit.low[slot]===null?'—':esc(limit.low[slot])}</button></span><span>HIGH <button data-do="edit-extra-trigger" data-id="${type}:${slot}:high">${limit.high[slot]===null?'—':esc(limit.high[slot])}</button></span></div>`);
+ }));
+ return `<div class="form-area extra-limits"><div class="form-title">SENSOR ALARM LIMITS · ROOM ${S.selectedRoom+1}</div>${configured.join('')||'<p>Enable a temperature, humidity, particle or ACH sensor to set its thresholds.</p>'}<div class="form-actions bottom">${btn('SUBMIT','save-extra-triggers','','small')}${btn('BACK','back','','small secondary')}</div><p class="screen-note">Training thresholds are configurable for each sensor. Unset limits (—) do not trigger alarms. Exact firmware input screens for these sensors are not yet photographed.</p></div>`;
+}
 function calibration(){return `<div class="screen-centre cal-screen"><div class="big-symbol">ⓘ</div><p>Do you want to Calibrate Sensor?</p><div class="button-row">${btn('CALIBRATE','calibrate')}${btn('CANCEL','back','','secondary')}</div></div>`;}
 function calibrationResult(){return `<div class="screen-centre cal-screen"><div class="big-symbol success">ⓥ</div><p>Calibration complete!</p>${btn('ACCEPT','back')}</div>`;}
 function calError(){return `<div class="screen-centre cal-screen"><div class="big-symbol">⚠</div><p>Remove pressure from both ports, then try again.</p>${btn('CLOSE','back')}</div>`;}
 function settingForm(title,fields,onSubmit='form-submit',meta=''){return `<div class="form-area"><div class="form-title">${esc(title)}</div>${fields.map(([name,key,type,extra])=>`<div class="options-row"><label>${esc(name)}</label>${type==='check'?`<input type="checkbox" data-field="${key}" ${getVal(key)?'checked':''}>`:type==='choice'?`<select data-field="${key}">${extra.map(x=>`<option ${String(getVal(key))===String(x)?'selected':''}>${esc(x)}</option>`).join('')}</select>`:`<input data-field="${key}" type="${type==='number'?'number':type==='password'?'password':'text'}" value="${esc(getVal(key))}" ${extra?.step?'step="'+extra.step+'"':''}>`}</div>`).join('')}<div class="form-actions bottom">${btn('SUBMIT',onSubmit)}${btn('CLOSE','back','','secondary')}</div>${meta?`<p class="screen-note">${esc(meta)}</p>`:''}</div>`;}
-function getVal(path){if(path==='scaleMinPa')return fmt(toPa(S.displayMin),3);if(path==='scaleMaxPa')return fmt(toPa(S.displayMax),3);let [key,sub]=path.split('.');return sub?S[key]?.[sub]:S[key];}
+function getVal(path){if(path==='scaleMinPa')return fmt(toPa(S.displayMin),3);if(path==='scaleMaxPa')return fmt(toPa(S.displayMax),3);if(path==='clockDate'){const d=deviceNow();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}if(path==='clockTime')return deviceNow().toTimeString().slice(0,8);let [key,sub]=path.split('.');return sub?S[key]?.[sub]:S[key];}
+function wifiSetup(){const on=S.wifi;return `<div class="form-area wifi-form"><div class="form-title">WIFI SETUP</div><div class="options-row"><label>WIFI</label><select data-wifi="enabled"><option value="false" ${!on?'selected':''}>DISABLED</option><option value="true" ${on?'selected':''}>ENABLED</option></select></div><div class="wifi-fields ${on?'':'is-hidden'}"><div class="options-row"><label>HIDDEN SSID</label><input data-wifi="hidden" type="checkbox" ${S.wifiHidden?'checked':''}></div><div class="options-row wifi-network" ${S.wifiHidden?'style="display:none"':''}><label>AVAILABLE NETWORKS</label><select data-wifi="network">${DEMO_NETWORKS.map(n=>`<option value="${esc(n)}" ${S.ssid===n?'selected':''}>${esc(n)}</option>`).join('')}</select></div><div class="options-row wifi-hidden-name" ${S.wifiHidden?'':'style="display:none"'}><label>NETWORK NAME (SSID)</label><input data-wifi="ssid" type="text" maxlength="32" placeholder="Enter hidden network name" value="${esc(S.wifiHidden?S.ssid:'')}"></div><div class="options-row"><label>PASSWORD</label><input data-wifi="password" type="password" autocomplete="off" placeholder="Demo password" value="${esc(S.wifiPassword||'')}"></div><p class="screen-note">Demo networks only. No real scanning or network connection occurs.</p></div><div class="form-actions bottom">${btn('SUBMIT','save-wifi')}${btn('CLOSE','back','','secondary')}</div></div>`;}
 function dataLog(){return `<div style="padding:13px 30px"><div class="button-row">${btn('DELETE LOG','delete-log','','small danger')}${btn('USB DOWNLOAD','usb-download','','small')}</div><div class="log-table"><table><thead><tr><th>DATE</th><th>TIME</th><th>JOB NO.</th><th>DESCRIPTION</th></tr></thead><tbody>${(S.history.length?S.history:[{date:'',time:'',job:S.job,event:'NO MESSAGE'}]).map((x,i)=>`<tr><td>${esc(x.date)}</td><td>${esc(x.time)}</td><td>${esc(x.job)}</td><td>${esc(x.event)}</td></tr>`).join('')}</tbody></table></div></div>${corner()}`;}
-function renderWork(){if(S.status==='off')return '<div class="disabled-screen">DISPLAY OFF · press ON/OFF to wake</div>';if(S.view==='editor')return editView();if(S.view==='home')return homeScreen();if(S.view==='main-menu')return menuMain();if(menus[S.view])return centreButtons(menus[S.view].map(([a,b,c])=>[a,b==='pick-room'?'pick-room':'go',b==='pick-room'?c:b]),corner());
+function renderWork(){if(S.status==='off')return '<div class="disabled-screen">POWER OFF · hold ON/OFF for 3 seconds to start</div>';if(S.sleeping)return '<div class="sleeping-screen" data-do="wake"><b>BATTERY MODE</b><span>Display asleep · touch to wake</span></div>';if(S.view==='operation-result')return resultView();if(S.view==='editor')return editView();if(S.view==='home')return homeScreen();if(S.view==='main-menu')return menuMain();if(menus[S.view])return centreButtons(menus[S.view].map(([a,b,c])=>[a,b==='pick-room'?'pick-room':'go',b==='pick-room'?c:b]),corner());
 if(S.view==='room-status')return roomStatus();if(S.view==='room-name')return `<div class="screen-centre"><p class="screen-note">CURRENT: ${esc(r().name)}</p>${btn('CHANGE ROOM NAME','edit-room-name')}</div>${corner()}`;
 if(S.view==='cal-confirm')return calibration();if(S.view==='cal-success')return calibrationResult();if(S.view==='cal-error')return calError();
 if(S.view==='sensor-enable'||S.view==='sensor-alarm')return sensorGrid(S.view);
 if(S.view==='alarm-triggers')return alarmTriggers();
-if(S.view==='sensor-status')return `<div class="form-area"><div class="form-title">SENSOR STATUS · ROOM ${S.selectedRoom+1}</div>${r().sensors.map((v,i)=>`<div class="options-row"><label>SENSOR ${i+1}</label><b>${Object.entries(v).filter(([,on])=>on).map(([k])=>names[k]||k).join(', ')||'DISABLED'}</b></div>`).join('')}${corner()}</div>`;
+if(S.view==='extra-triggers')return additionalSensorTriggers();
+if(S.view==='sensor-status')return `<div class="form-area"><div class="form-title">SENSOR STATUS · ROOM ${S.selectedRoom+1}</div>${r().sensors.map((v,i)=>`<div class="options-row"><label>SENSOR ${i+1}</label><b>${Object.entries(v).filter(([,on])=>on).map(([k])=>(names[k]||k)+(sensorPresent(S.selectedRoom,i,k)?' — ACTIVE':' — NO MODULE')).join(', ')||'DISABLED'}</b></div>`).join('')}${corner()}</div>`;
 if(S.view==='units')return centreButtons([['PASCALS (Pa)','unit','Pa'],['INCHES WC (inWC)','unit','inWC']],corner());
 if(S.view==='sound')return yesNoConfig('Touch beep',S.beep,'beep');if(S.view==='audible')return yesNoConfig('Audible alarm',S.audible,'audible');if(S.view==='knock')return yesNoConfig('Knock sensor',S.knock,'knock');if(S.view==='battery')return yesNoConfig('Battery mode',S.batteryMode,'batteryMode');if(S.view==='bacnet-enable')return yesNoConfig('BACnet enable',S.bacnet,'bacnet');if(S.view==='cellular')return yesNoConfig('Cellular enable',S.cellular,'cellular');
 if(S.view==='data-log')return dataLog();
-const editMenus={'alarm-delay':['ALARM DELAY','alarmDelay',S.alarmDelay,'seconds'],altitude:['SET ALTITUDE', 'altitude',S.altitude,'ft','Altitude is 0–9000 ft in 1000 ft increments.'],scale:['DISPLAY SCALE (Pa)','displayMin',toPa(S.displayMin),'Pa'],timeout:['SCREEN TIMEOUT','screenTimeout',S.screenTimeout,'seconds'],autolock:['AUTO LOCK','autoLock',S.autoLock,'seconds'],brightness:['BRIGHTNESS','brightness',S.brightness,'%'],baud:['BACNET BAUD RATE','baudRate',S.baudRate,'baud'],mac:['BACNET MAC ADDRESS','mac',S.mac,''],object:['BACNET OBJECT INSTANCE','object',S.object,''],masters:['MAX MASTERS','masters',S.masters,''],silence:['ALARM SILENCE DURATION','alarmSilence',S.alarmSilence,'seconds']};
+const editMenus={'alarm-delay':['ALARM DELAY','alarmDelay',S.alarmDelay,'seconds'],altitude:['SET ALTITUDE', 'altitude',S.altitude,'ft','Altitude is 0–9000 ft in 1000 ft increments.'],timeout:['SCREEN TIMEOUT','screenTimeout',S.screenTimeout,'seconds'],autolock:['AUTO LOCK','autoLock',S.autoLock,'seconds'],brightness:['BRIGHTNESS','brightness',S.brightness,'%'],baud:['BACNET BAUD RATE','baudRate',S.baudRate,'baud'],mac:['BACNET MAC ADDRESS','mac',S.mac,''],object:['BACNET OBJECT INSTANCE','object',S.object,''],masters:['MAX MASTERS','masters',S.masters,''],silence:['ALARM SILENCE DURATION','alarmSilence',S.alarmSilence,'seconds']};
 if(editMenus[S.view]){let [label,key,value,suffix,explain]=editMenus[S.view];return `<div class="screen-centre">${btn('SET '+label,'edit',key)}${explain?`<p class="screen-note">${esc(explain)}</p>`:''}<p class="screen-note">Current: ${esc(value)} ${esc(suffix)}</p></div>${corner()}`;}
 if(S.view==='scale')return settingForm('DISPLAY SCALE',[['Minimum (Pa)','scaleMinPa','number',{step:.001}],['Maximum (Pa)','scaleMaxPa','number',{step:.001}]]);
 if(S.view==='recording')return centreButtons([['PRESSURE RECORDING INTERVAL','go','local-record'],['CLOUD RECORDING INTERVAL','go','cloud-record']],corner());
 if(S.view==='local-record'||S.view==='cloud-record'){let name=S.view==='cloud-record'?'Cloud Recording':'Local Pressure Recording';return settingForm(name,[['Recording active',S.view==='cloud-record'?'recordCloud':'recordLocal','check'],['Interval (seconds)',S.view==='cloud-record'?'cloudInterval':'recordInterval','number',{step:1}]]);}
-if(S.view==='wifi-setup')return settingForm('WIFI SETUP',[['WIFI Enabled','wifi','check'],['Network SSID','ssid','text']],'form-submit','This simulation never joins a real Wi-Fi network.');
+if(S.view==='wifi-setup')return wifiSetup();
 if(S.view==='ip-settings')return settingForm('IP SETTINGS',[['IP Address','wifiIP','text']],'form-submit','Local demo values only');
-if(S.view==='wifi-info')return `<div class="form-area"><div class="form-title">WIFI INFO</div><div class="options-row">SSID <b>${esc(S.ssid||'Not connected')}</b></div><div class="options-row">IP ADDRESS <b>${esc(S.wifiIP)}</b></div><div class="options-row">MAC ADDRESS <b>DE:MO:00:00:00:01</b></div>${corner()}</div>`;
+if(S.view==='wifi-info')return `<div class="form-area"><div class="form-title">WIFI INFO</div><div class="options-row">CONNECTION <b>${S.wifi&&S.wifiConnection==='connected'?'CONNECTED':'NOT CONNECTED'}</b></div><div class="options-row">SSID <b>${S.wifi&&S.wifiConnection==='connected'?esc(S.ssid):'—'}</b></div><div class="options-row">IP ADDRESS <b>${S.wifi&&S.wifiConnection==='connected'?esc(S.wifiIP):'—'}</b></div><div class="options-row">MAC ADDRESS <b>DE:MO:00:00:00:01</b></div>${corner()}</div>`;
 if(S.view==='login-info')return settingForm('CLOUD SETUP · LOGIN INFO',[['Username','cloudUser','text'],['Password','cloudPass','password']],'form-submit','Credentials are NOT sent anywhere or saved; use fictitious values.');
 if(S.view==='datetime')return settingForm('DATE & TIME',[['Time (24 hour)','clockTime','text'],['Date','clockDate','text']]);
-if(S.view==='password')return settingForm('PASSWORD',[['Password Enabled','passwordEnabled','check'],['Password','password','password']],'form-submit','Training-only; does not lock the simulator.');
+if(S.view==='password')return settingForm('PASSWORD',[['Password Enabled','passwordEnabled','check'],['Password','password','password']],'form-submit','Training-only menu access control. Password is session-only, not stored.');
+ if(S.view==='password-confirm')return `<div class="form-area"><div class="form-title">ENTER NEW PASSWORD AGAIN</div><div class="options-row"><label>CONFIRM PASSWORD</label><input type="password" autocomplete="off" id="confirm-password" /></div><div class="form-actions">${btn('SUBMIT','confirm-password')}${btn('CANCEL','cancel-password','','secondary')}</div></div>`;
+ if(S.view==='menu-password')return `<div class="form-area"><div class="form-title">ENTER MENU PASSWORD</div><div class="options-row"><label>PASSWORD</label><input type="password" autocomplete="off" id="unlock-password" /></div><div class="form-actions">${btn('SUBMIT','unlock-password')}${btn('CANCEL','home','','secondary')}</div></div>`;
+ 
 if(S.view==='fontsize')return settingForm('PRESSURE FONT SIZE',[['Font size','fontSize','choice',['Small','Medium','Large']]]);
 if(S.view==='languages')return settingForm('LANGUAGES',[['Interface language','language','choice',['English','French','Spanish']]]);
-if(S.view==='update-firmware'||S.view==='update-languages')return `<div class="screen-centre"><p class="faux-text">Insert the manufacturer-provided USB drive to ${S.view==='update-firmware'?'update firmware':'update languages'}.</p><p class="faux-text">Not available in training simulation.</p>${btn('CLOSE','back','','secondary')}</div>`;
-if(S.view==='sysinfo')return `<div class="form-area"><div class="form-title">SYSTEM INFORMATION</div>${[['Description','PPM4 – Training Simulation'],['Serial Number','SIM-00001'],['Firmware Version','DEMO, not real firmware'],['Board Communications','Simulated'],['Display 5V','Simulated'],['Display 3.3V','Simulated'],['Expansion Bus Voltage','Simulated']].map(([l,v])=>`<div class="options-row"><label>${l}</label><b>${v}</b></div>`).join('')}${corner()}</div>`;
+if(S.view==='update-firmware'||S.view==='update-languages')return `<div class="screen-centre"><p class="faux-text">Insert the manufacturer-provided USB drive to ${S.view==='update-firmware'?'update firmware':'update languages'}.</p><p class="faux-text">${$('usb-drive').checked?'USB detected. Training simulator will not install real firmware.':'No USB detected. Insert manufacturer-provided USB to reveal an update.'}</p>${btn('CLOSE','back','','secondary')}</div>`;
+if(S.view==='sysinfo')return `<div class="form-area"><div class="form-title">SYSTEM INFORMATION</div>${[['Description','PPM4 – Training Simulation'],['Serial Number','SIM-00001'],['Firmware Version','2.4 (reference unit; simulator)'],['Board Communications','Simulated'],['Display 5V','Simulated'],['Display 3.3V','Simulated'],['Expansion Bus Voltage','Simulated']].map(([l,v])=>`<div class="options-row"><label>${l}</label><b>${v}</b></div>`).join('')}${corner()}</div>`;
 return `<div class="screen-centre"><p class="screen-note">${esc(S.view)}</p>${btn('BACK','back','','secondary')}</div>`;
 }
-function render(){tickAlarm();S.activeAlarm=S.room.some(isAlarm);const screen=$('device-screen');screen.innerHTML=systemTop()+`<div class="device-work">${renderWork()}</div>`+systemBottom();
+let lastRenderSignature='';
+function render(){tickAlarm();S.activeAlarm=S.room.some((q)=>isEnabled(q)&&isAlarm(q));lastRenderSignature=[S.sleeping,S.status,deviceNow().getMinutes(),...S.room.map((q,i)=>statusFrame(i)),...S.room.map(q=>q.calibrated?q.lastNoise:0)].join('|');const screen=$('device-screen');screen.innerHTML=(S.sleeping||S.status==='off')?renderWork():systemTop()+`<div class="device-work">${renderWork()}</div>`+systemBottom();screen.style.filter='brightness('+Math.max(.25,Math.min(1,Number(S.brightness)/100))+')';
 const sw=$('screen-scaler'),scale=sw.clientWidth/800;screen.style.transform=`scale(${scale})`;
-$('lab-pressure').textContent=fmt(S.room[0].pressure,4)+' inWC';$('lab-pressure2').textContent=fmt(S.room[1].pressure,4)+' inWC';$('room-summary').textContent=labels[$('room-line').value];$('ref-summary').textContent=labels[$('ref-line').value];$('offset-summary').textContent=S.calibrated?'Zeroed':'Unknown / random';$('pressure-summary').textContent=S.activeAlarm?'Alarm':S.room.some(isBad)?'Out of range':'Normal';$('ref-hole').classList.toggle('plugged',$('ref-line').value!=='open');$('room-hole').classList.toggle('plugged',$('room-line').value!=='open');$('completed').textContent=S.tasksDone.size+' / '+taskIds.length;
-renderTask();}
-function setPressure(which,delta){let q=S.room[which];q.pressure=Math.max(-.1,Math.min(.1,Math.round((q.pressure+delta)*10000)/10000));log('Pressure condition changed: room '+(which+1)+' '+fmt(q.pressure));render();}
+const ctrl=$('sensor-test-controls');
+if(ctrl){const pairs=[];S.room.forEach((q,i)=>q.sensors.forEach((sensor,slot)=>NON_PRESSURE_TYPES.forEach(type=>{
+ if(sensor[type])pairs.push(`<label class="sensor-test-input"><span>R${i+1} ${type.toUpperCase()} S${slot+1} ${SENSOR_UNITS[type]} ${sensorPresent(i,slot,type)?'●':'(unplugged)'}</span><input type="number" step="any" data-test-sensor="${i}:${slot}:${type}" value="${esc(extraSample(i,slot,type))}" /></label>`);
+ })));ctrl.innerHTML=pairs.join('')||'<p>Enable an additional sensor to test its measurement.</p>';}
+$('lab-pressure').textContent=fmt(S.room[0].pressure,4)+' inWC';$('lab-pressure2').textContent=fmt(S.room[1].pressure,4)+' inWC';$('room-summary').textContent=labels[$('room-line').value];$('ref-summary').textContent=labels[$('ref-line').value];$('offset-summary').textContent=S.calibrated?'Zeroed':'Unknown / random';$('pressure-summary').textContent=S.activeAlarm?'Alarm':S.room.some(q=>isEnabled(q)&&isBad(q))?'Out of range':'Normal';$('ref-hole').classList.toggle('plugged',$('ref-line').value!=='open');$('room-hole').classList.toggle('plugged',$('room-line').value!=='open');$('completed').textContent=S.tasksDone.size+' / '+taskIds.length;document.querySelector('.power-led').style.opacity=S.status==='off'?'0':'1';
+renderTask();persist();}
+function setPressure(which,delta){let q=S.room[which];q.pressure=Math.max(-.1,Math.min(.1,Math.round((q.pressure+delta)*10000)/10000));log('Pressure condition changed: room '+(which+1)+' '+fmt(q.pressure)+' inWC');render();}
 function chooseUnit(unit){S.unit=unit;log('Pressure units: '+unit);back();}
-function doKey(ch){if(ch==='⌫'||ch==='⬅'){S.draft=S.draft.slice(0,-1);}else if(ch==='+/-'){S.draft=S.draft.startsWith('-')?S.draft.slice(1):'-'+S.draft;}else if(ch==='123'){S.edit.kind='number';}else if(ch==='ABC'){S.edit.kind='alpha';}else{if(S.edit.fixed&&/^\d$/.test(ch)){const neg=S.draft.startsWith('-');const digits=S.draft.replace(/\D/g,'');const n=Number((digits+ch).slice(-7));S.draft=(neg?'-':'')+(n/(10**S.edit.fixed)).toFixed(S.edit.fixed);}else S.draft+=ch;}render();}
+function doKey(ch){
+ if(!S.edit)return;
+ if(ch==='⌫'||ch==='⬅'){S.draft=S.draft.slice(0,-1);S.edit.pristine=false;}
+ else if(ch==='+/-'){S.draft=S.draft.startsWith('-')?S.draft.slice(1):'-'+S.draft;S.edit.pristine=false;}
+ else if(ch==='123'){S.edit.kind='number';S.edit.pristine=false;}
+ else if(ch==='ABC'){S.edit.kind='alpha';S.edit.pristine=false;}
+ else {if(S.edit.pristine){S.draft='';S.edit.pristine=false;}
+   if(S.edit.fixed&&/^\d$/.test(ch)){
+     const negative=S.draft.startsWith('-');const digits=S.draft.replace(/\D/g,'');
+     S.draft=(negative?'-':'')+(Number((digits+ch).slice(-7))/(10**S.edit.fixed)).toFixed(S.edit.fixed);
+   } else S.draft+=ch;}
+ render();
+}
 function openEditor(key){const map={job:['SET JOB NUMBER',S.job,'alpha',{}],altitude:['SET ALTITUDE',S.altitude,'number',{suffix:'ft'}],displayMin:['DISPLAY MIN',toPa(S.displayMin),'number',{suffix:'Pa'}],screenTimeout:['SCREEN TIMEOUT',S.screenTimeout,'number',{suffix:'s'}],autoLock:['AUTO LOCK',S.autoLock,'number',{suffix:'s'}],brightness:['BRIGHTNESS',S.brightness,'number',{suffix:'%'}],baudRate:['BAUD RATE',S.baudRate,'number'],mac:['MAC ADDRESS',S.mac,'number'],object:['OBJECT INSTANCE',S.object,'number'],masters:['MAX MASTERS',S.masters,'number'],alarmSilence:['ALARM SILENCE DURATION',S.alarmSilence,'number',{suffix:'seconds'}],alarmDelay:['ALARM DELAY',S.alarmDelay,'number',{suffix:'seconds'}]};let cfg=map[key];if(!cfg)return;say('Enter a value using the on-screen PPM4 keypad.');editField(key,...cfg);}
-function saveEdit(){const cfg=S.edit;if(!cfg)return;const key=cfg.key;let v=S.draft.trim();if(cfg.kind==='number'){v=Number(v);if(!Number.isFinite(v)){say('Please enter a valid number.');return;}}
-if(key.startsWith('trigger:')){const [,type,slot]=key.split(':');let n=Number(v);if(!Number.isFinite(n)||Math.abs(n)>9.960){say('Pressure alarm must be between -9.960 and 9.960 Pa.');return;}r().trigger[type][Number(slot)]=toWC(n);r().alarmPoint=r().trigger.low[0];log('Pressure alarm '+key+' = '+fmt(n,3)+' Pa');}
-else if(key==='roomName'){if(!v||v.length>16){say('Room name must contain 1–16 characters.');return;}r().name=v.toUpperCase();}
-else if(key==='job'){if(!v||v.length>8){say('Job number must be 1–8 alphanumeric characters.');return;}S.job=v.toUpperCase();}
-else if(key==='altitude'){if(v<0||v>9000||v%1000!==0){say('Altitude must be 0–9000 ft in 1000 ft steps.');return;}S.altitude=v;}
-else if(key==='displayMin'){S.displayMin=toWC(v);}
-else if(key==='brightness'){S.brightness=Math.min(100,Math.max(10,v));}
-else if(['screenTimeout','autoLock','alarmSilence','alarmDelay','baudRate','mac','object','masters'].includes(key)){S[key]=v;}
-log('Changed '+key+' to '+v);S.edit=null;back();say('Saved '+cfg.label.toLowerCase()+'.');}
-function formSubmit(){let errors=[];document.querySelectorAll('.device-work [data-field]').forEach(el=>{const key=el.dataset.field;let v=el.type==='checkbox'?el.checked:el.value;if(el.type==='number'){v=Number(v);if(!Number.isFinite(v))errors.push(key);}if(key==='scaleMinPa'){S.displayMin=toWC(Number(v));}else if(key==='scaleMaxPa'){S.displayMax=toWC(Number(v));}else if(key==='cloudPass'||key==='password'){S[key]=v;}else if(key==='clockTime'||key==='clockDate'){S[key]=v;}else S[key]=v;});if(errors.length){say('Invalid values: '+errors.join(', '));return;}log('Configuration updated');back();say('Settings saved in this training session.');}
-function alarmTriggersSubmit(){const inputs=[...document.querySelectorAll('.device-work [data-trigger]')];for(const el of inputs){let n=Number(el.value);if(!Number.isFinite(n)||Math.abs(n)>9.96){say('Alarm set points must be between −9.960 and +9.960 Pa.');return;}}inputs.forEach(el=>{r().trigger[el.dataset.trigger][+el.dataset.slot]=toWC(Number(el.value));});r().alarmPoint=r().trigger.low[0];log('Alarm triggers updated');back();say('Alarm triggers saved (Pa).');}
-function calibrate(){const equal=$('room-line').value==='open'&&$('ref-line').value==='open';if(!equal){S.stack.push(S.view);setView('cal-error');say('Calibration requires both ROOM and REF connections vented to the same atmosphere.');return;}for(let q of S.room)q.offset=0;S.calibrated=true;log('Zero calibration complete');S.stack.push(S.view);setView('cal-success');say('Zero calibration completed.');}
+function saveEdit(){
+ const cfg=S.edit;if(!cfg)return;const key=cfg.key;
+ let v=S.draft.trim();
+ if(cfg.kind==='number'){if(!v || !Number.isFinite(Number(v))){result(false,'Please enter a valid number.');return;}v=Number(v);}
+ if(key.startsWith('extra:')){
+   const [,type,slotStr,bound]=key.split(':'),slot=Number(slotStr);
+   if(!NON_PRESSURE_TYPES.includes(type) || ![0,1].includes(slot) || !['low','high'].includes(bound)){
+     result(false,'Invalid sensor alarm field.');return;
+   }
+   if(!S.pendingSensorLimits)S.pendingSensorLimits=JSON.parse(JSON.stringify(r().sensorLimits));
+   S.pendingSensorLimits[type][bound][slot]=v;
+   S.edit=null;back();say('Threshold entered. Press SUBMIT to apply.');render();return;
+ }
+ if(key.startsWith('trigger:')){
+   const [,type,slot]=key.split(':'),ix=Number(slot);
+   if(Math.abs(v)>9.960){result(false,'Pressure alarm must be between −9.960 and +9.960 Pa.');return;}
+   if(!S.pendingTriggers)S.pendingTriggers={low:[...r().trigger.low],high:[...r().trigger.high]};
+   S.pendingTriggers[type][ix]=toWC(v);S.edit=null;back();say('Alarm threshold entered. Press SUBMIT to apply.');render();return;
+ }
+ if(key==='roomName'){if(!v||v.length>16){result(false,'Room name must be 1–16 characters.');return;}r().name=v.toUpperCase();}
+ else if(key==='job'){if(!/^[a-zA-Z0-9-]{1,8}$/.test(v)){result(false,'Job number must be 1–8 letters, numbers or dashes.');return;}S.job=v.toUpperCase();}
+ else if(key==='altitude'){if(v<0||v>9000||v%1000!==0){result(false,'Altitude must be 0–9000 ft in 1000 ft steps.');return;}S.altitude=v;}
+ else if(key==='displayMin'){if(v>=toPa(S.displayMax)){result(false,'Minimum scale must be below maximum.');return;}S.displayMin=toWC(v);}
+ else if(key==='brightness'){if(v<10||v>100){result(false,'Brightness must be between 10 and 100%.');return;}S.brightness=v;}
+ else if(key==='alarmDelay'||key==='alarmSilence'||key==='screenTimeout'||key==='autoLock'){
+   if(v<0||v>3600){result(false,'Time must be between 0 and 3600 seconds.');return;}S[key]=v;
+ } else if(['baudRate','mac','object','masters'].includes(key)){
+   if(v<0||!Number.isInteger(v)){result(false,'Enter a valid non-negative whole number.');return;}S[key]=v;
+ } else {result(false,'Unsupported editor field.');return;}
+ log('Changed '+key+' to '+v);S.edit=null;back();result(true,'Saved '+cfg.label.toLowerCase()+' successfully.');
+}
+function formSubmit(){
+ const fields={};let error='';
+ document.querySelectorAll('.device-work [data-field]').forEach(el=>{
+   const key=el.dataset.field;let v=el.type==='checkbox'?el.checked:el.value;
+   if(el.type==='number'){if(v.trim()===''||!Number.isFinite(Number(v)))error=key+' must be a number';else v=Number(v);}
+   fields[key]=v;
+ });
+ if(error){result(false,error);return;}
+ if(Object.hasOwn(fields,'scaleMinPa')||Object.hasOwn(fields,'scaleMaxPa')){
+   const low=Number(fields.scaleMinPa),high=Number(fields.scaleMaxPa);
+   if(low>=high||low < -25||high >25){result(false,'Display scale must have minimum < maximum, within −25 to +25 Pa.');return;}
+ }
+ for(const k of ['recordInterval','cloudInterval'])if(Object.hasOwn(fields,k) && (!Number.isInteger(fields[k])||fields[k]<1||fields[k]>86400)){
+   result(false,'Recording interval must be 1–86400 seconds.');return;
+ }
+ if(Object.hasOwn(fields,'clockTime')||Object.hasOwn(fields,'clockDate')){
+   const when=new Date(String(fields.clockDate)+'T'+String(fields.clockTime));
+   if(Number.isNaN(when.getTime())||!/^\d{4}-\d{2}-\d{2}$/.test(fields.clockDate)||!/^\d{2}:\d{2}:\d{2}$/.test(fields.clockTime)){
+     result(false,'Enter valid date YYYY-MM-DD and 24-hour time HH:MM:SS.');return;
+   }
+   S.clockOffsetMs=when.getTime()-Date.now();delete fields.clockDate;delete fields.clockTime;
+ }
+ if(S.view==='login-info'){
+   if(!fields.cloudUser||!fields.cloudPass){result(false,'Enter both cloud credentials for the demonstration.');return;}
+   if(!(S.wifi&&S.wifiConnection==='connected') && !(S.cellular&&S.expConnections.some(c=>c.type==='cellular'))){
+     result(false,'Cloud connection unavailable: connect simulated Wi-Fi first.');return;
+   }
+   S.cloudUser=String(fields.cloudUser);S.cloudPass='';
+   log('Training cloud credentials accepted (no real sign-in)');back();result(true,'Simulated cloud authentication accepted. No credentials transmitted.');return;
+ }
+ if(S.view==='password'){
+   const enabled=!!fields.passwordEnabled;
+   if(enabled&&!S.passwordEnabled){
+     if(!fields.password||String(fields.password).length<4){result(false,'Choose a password with at least four characters.');return;}
+     S.passwordStep='confirm';S.passwordConfirm=String(fields.password);S.view='password-confirm';render();return;
+   }
+   if(!enabled){S.passwordEnabled=false;S.password='';S.passwordConfirm='';S.passwordStep='';}
+   log('Menu password '+(enabled?'enabled':'disabled'));back();result(true,'Password setting saved for this session.');return;
+ }
+ for(const [key,val] of Object.entries(fields)){
+   if(key==='scaleMinPa')S.displayMin=toWC(Number(val));
+   else if(key==='scaleMaxPa')S.displayMax=toWC(Number(val));
+   else if(key!=='cloudPass'&&key!=='password')S[key]=val;
+ }
+ log('Configuration updated');back();result(true,'Settings saved successfully.');
+}
+function wifiSubmit(){const enabled=document.querySelector('[data-wifi="enabled"]').value==='true';if(!enabled){S.wifi=false;S.wifiConnection='disconnected';S.wifiIP='';S.ssid='';S.wifiPassword='';S.wifiHidden=false;log('Wi-Fi disabled');back();result(true,'Wi-Fi disabled successfully.');return;}
+ const hidden=document.querySelector('[data-wifi="hidden"]').checked;
+ const ssid=hidden?(document.querySelector('[data-wifi="ssid"]')?.value||'').trim():(document.querySelector('[data-wifi="network"]')?.value||'').trim();
+ const password=document.querySelector('[data-wifi="password"]')?.value||'';
+ S.wifi=true;S.wifiHidden=hidden;S.ssid=ssid;S.wifiPassword=''; // Do not save credentials, even in local browser storage.
+ const success=Boolean(ssid&&password)&&['Working WiFi','Training Guest'].includes(ssid);
+ S.wifiConnection=success?'connected':'failed';S.wifiIP=success?'192.168.1.104':'';
+ S.wifiLastError=success?'':!ssid?'Network name is required.':!password?'Enter a password to attempt Wi-Fi.':'Unable to connect to the selected Wi-Fi network.';
+ log(success?'Wi-Fi connected: '+ssid:'Wi-Fi connection failed: '+ssid);
+ back();result(success,success?'Wi-Fi connected successfully to '+ssid+'.':S.wifiLastError,'wifi');
+}
+
+function alarmTriggersSubmit(){
+ const cfg=S.pendingTriggers;
+ if(!cfg){result(false,'No alarm values to save.');return;}
+ for(let i=0;i<2;i++){
+   const low=toPa(cfg.low[i]),high=toPa(cfg.high[i]);
+   if(low < -9.96-1e-6 || high >9.96+1e-6||low>high){result(false,'Alarm low must not exceed high; limits are ±9.960 Pa.');return;}
+ }
+ r().trigger={low:[...cfg.low],high:[...cfg.high]};r().badSince=null;
+ S.pendingTriggers=null;log('Room '+(S.selectedRoom+1)+' pressure alarm triggers updated');back();result(true,'Alarm thresholds saved successfully.');
+}
+function calibrate(){
+ const room=S.selectedRoom, q=r();
+ if(!q.sensors.some((v,j)=>v.pressure&&sensorPresent(room,j,'pressure'))){
+   result(false,'A pressure sensor must be present in the selected room before calibration.');return;
+ }
+ const equal=room===0?($('room-line').value==='open'&&$('ref-line').value==='open'):$('external-vented').checked;
+ if(!equal){S.stack.push(S.view);setView('cal-error');say(room===0?'Calibration requires both ROOM and REF connections vented to the same atmosphere.':'Vent the external pressure module’s inputs before calibration.');return;}
+ // The firmware samples a series of pressure readings and uses their mean as zero.
+ // The training model simulates 16 ADC samples around the existing sensor bias.
+ const readings=Array.from({length:16},()=>q.offset+(Math.random()-.5)*0.00014);
+ const mean=readings.reduce((a,b)=>a+b,0)/readings.length;
+ q.offset-=mean; q.lastNoise=0; q.calibrated=true; S.calibrated=true;
+ q.zeroSampleCount=readings.length;q.lastCalibrationAverage=mean;
+ log('Room '+(room+1)+' zero calibration: 16 readings averaged, mean offset '+fmt(mean,5)+' inWC');
+ S.stack.push(S.view);setView('cal-success');say('Calibration complete. Display will settle near 0.0000 inWC with small simulated variation.');
+}
 function downloadCSV(){const rows=[['DATE','TIME','JOB NO.','DESCRIPTION'],...S.history.map(x=>[x.date,x.time,x.job,x.event])];const csv=rows.map(a=>a.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ARCHIVE.CSV';a.click();URL.revokeObjectURL(a.href);say('Training-only ARCHIVE.CSV downloaded.');}
-function handleAction(action,id){switch(action){case 'go':go(id);break;case 'back':back();break;case 'home':home();break;case 'edit':openEditor(id);break;case 'edit-room-name':editField('roomName','ROOM NAME',r().name,'alpha');break;case 'edit-trigger':{let [type,slot]=id.split(':');editField('trigger:'+type+':'+slot,'SET '+(type==='low'?'LOW':'HIGH')+' ALARM VALUE',fmt(toPa(r().trigger[type][Number(slot)]),3),'number',{suffix:'Pa',fixed:3});break;}case 'pick-room':selectRoom(Number(id));break;case 'key':doKey(id);break;case 'save-edit':saveEdit();break;case 'cancel-edit':back();break;case 'occupation':r().occupied=id==='true';r().badSince=null;log('Room status '+(r().occupied?'Occupied':'Unoccupied'));back();break;case 'toggle':{let [key,val]=id.split(':');S[key]=val==='true';log(key+' '+val);back();break;}case 'unit':chooseUnit(id);break;case 'save-sensors':document.querySelectorAll('.device-work [data-sensor]').forEach(el=>{if(el.dataset.sensor==='sensor-enable')r().sensors[+el.dataset.slot][el.dataset.key]=el.checked;else r().sensorAlarm[+el.dataset.slot]=el.checked;});log('Sensor configuration saved');back();say('Sensor configuration saved.');break;case 'save-triggers':alarmTriggersSubmit();break;case 'calibrate':calibrate();break;case 'form-submit':formSubmit();break;case 'delete-log':S.history=[];log('Archive erased');say('Archive cleared; erase event logged.');render();break;case 'usb-download':downloadCSV();break;default:say('This function is not active in the training model.');}}
-$('device-screen').addEventListener('click',e=>{let t=e.target.closest('[data-do]');if(t)handleAction(t.dataset.do,t.dataset.id||'');});
+function handleAction(action,id){switch(action){
+ case 'go':if(id==='main-menu'&&S.passwordEnabled&&!S.passwordUnlock){go('menu-password');break;}if(id==='alarm-triggers')S.pendingTriggers={low:[...r().trigger.low],high:[...r().trigger.high]};go(id);break;case 'back':S.pendingOccupied=null;back();break;case 'home':home();break;case 'wake':S.sleeping=false;S.lastActivity=Date.now();render();break;case 'stop-alarm':S.room.forEach(q=>{if(isAlarm(q)){q.alarmAcknowledged=true;q.alarmSilencedAt=Date.now();}});log('Alarm sound / notifications acknowledged');result(true,'Alarm silenced. Red screen remains until pressure returns within limits.');break;case 'discard-triggers':S.pendingTriggers=null;S.pendingSensorLimits=null;back();break;
+ case 'other-sensor-triggers':S.pendingSensorLimits=JSON.parse(JSON.stringify(r().sensorLimits));go('extra-triggers');break;
+ case 'edit-extra-trigger':{const [type,slot,bound]=id.split(':');const draft=S.pendingSensorLimits?.[type]?.[bound]?.[Number(slot)];editField('extra:'+id,'SET S'+(Number(slot)+1)+' '+type.toUpperCase()+' '+bound.toUpperCase()+' ALARM',draft??'','number',{suffix:SENSOR_UNITS[type]});break;}
+ case 'save-extra-triggers':{const cfg=S.pendingSensorLimits;if(!cfg){result(false,'No external sensor limits were edited.');break;}let valid=true;NON_PRESSURE_TYPES.forEach(type=>[0,1].forEach(i=>{const lo=cfg[type].low[i],hi=cfg[type].high[i];if(lo!==null&&hi!==null&&lo>hi)valid=false;}));if(!valid){result(false,'A sensor low limit cannot exceed its high limit.');break;}r().sensorLimits=JSON.parse(JSON.stringify(cfg));S.pendingSensorLimits=null;r().badSince=null;log('Room '+(S.selectedRoom+1)+' additional sensor alarm limits updated');back();result(true,'Additional sensor limits saved.');break;}
+ case 'ack-result':{let dest=S.result?.returnView||'home';S.result=null;setView(dest);break;}
+ case 'edit':openEditor(id);break;case 'edit-room-name':editField('roomName','ROOM NAME',r().name,'alpha');break;case 'edit-room-direct':S.selectedRoom=Number(id);editField('roomName','ROOM NAME',r().name,'alpha');break;
+ case 'edit-trigger':{let [type,slot]=id.split(':');editField('trigger:'+type+':'+slot,'SET '+(type==='low'?'LOW':'HIGH')+' ALARM VALUE',fmt(toPa(r().trigger[type][Number(slot)]),3),'number',{suffix:'Pa',fixed:3});break;}
+ case 'pick-room':selectRoom(Number(id));break;case 'key':doKey(id);break;case 'save-edit':saveEdit();break;case 'cancel-edit':back();break;
+ case 'confirm-password':{const value=$('confirm-password')?.value||'';if(value!==S.passwordConfirm){S.passwordConfirm='';S.passwordStep='';back();result(false,'Passwords did not match. Setting not saved.');break;}S.password=value;S.passwordEnabled=true;S.passwordStep='';S.passwordConfirm='';back();result(true,'Menu password enabled for this session.');break;}case 'cancel-password':S.passwordConfirm='';S.passwordStep='';back();break;case 'unlock-password':{const value=$('unlock-password')?.value||'';if(value!==S.password){result(false,'Incorrect menu password.');break;}S.passwordUnlock=true;S.stack=[];setView('main-menu');break;}
+ case 'choose-occupation':S.pendingOccupied=id==='true';render();break;
+ case 'save-occupation':{if(S.pendingOccupied!==null)r().occupied=S.pendingOccupied;r().badSince=null;S.pendingOccupied=null;log('Room status '+(r().occupied?'Occupied':'Unoccupied'));back();result(true,'Room status updated successfully.');break;}
+ case 'toggle':{let [key,val]=id.split(':');S[key]=val==='true';log(key+' '+val);back();result(true,'Setting updated successfully.');break;}
+ case 'unit':chooseUnit(id);result(true,'Pressure units updated successfully.');break;
+ case 'save-sensors':{document.querySelectorAll('.device-work [data-sensor]').forEach(el=>{if(el.dataset.sensor==='sensor-enable')r().sensors[+el.dataset.slot][el.dataset.key]=el.checked;else r().sensorAlarm[+el.dataset.slot][el.dataset.key]=el.checked;});enforceBuiltInPressure();r().badSince=null;log('Sensor configuration saved');back();result(true,'Sensor settings saved. Enabled sensors are now reflected on the main display.');break;}
+ case 'save-triggers':alarmTriggersSubmit();break;case 'calibrate':calibrate();break;case 'form-submit':formSubmit();break;
+ case 'save-wifi':wifiSubmit();break;
+ case 'delete-log':S.history=[];log('Archive erased');result(true,'History erased. An archive-erased event was recorded.');break;
+ case 'usb-download':if(!$('usb-drive').checked){result(false,'Insert the supplied USB flash drive before downloading the archive.');break;}downloadCSV();result(true,'Simulated archive downloaded as ARCHIVE.CSV. Existing history is preserved.');break;
+ default:result(false,'This function is not available in the training model.');
+ }}
+$('device-screen').addEventListener('click',e=>{let t=e.target.closest('[data-do]');if(t){S.lastActivity=Date.now();if(S.sleeping){S.sleeping=false;render();return;}handleAction(t.dataset.do,t.dataset.id||'');}});
 $('device-screen').addEventListener('keydown',e=>{if(e.key==='Enter'&&S.view==='editor')saveEdit();});
-$('room-line').addEventListener('change',render);$('ref-line').addEventListener('change',render);
+$('room-line').addEventListener('change',()=>{S.lastActivity=Date.now();render();});$('ref-line').addEventListener('change',()=>{S.lastActivity=Date.now();render();});
+$('sensor-test-controls').addEventListener('change',e=>{
+ const target=e.target.closest('[data-test-sensor]');if(!target)return;
+ const n=Number(target.value);if(!Number.isFinite(n)){say('Enter a valid sensor test reading.');return;}
+ S.sensorTest[target.dataset.testSensor]=n;log('Test input '+target.dataset.testSensor+' = '+n);render();
+});
+$('device-screen').addEventListener('change',e=>{if(e.target.matches('[data-wifi=enabled]')){const box=document.querySelector('.wifi-fields');if(box)box.classList.toggle('is-hidden',e.target.value!=='true');}if(e.target.matches('[data-wifi=hidden]')){const network=document.querySelector('.wifi-network'),hidden=document.querySelector('.wifi-hidden-name');if(network)network.style.display=e.target.checked?'none':'';if(hidden)hidden.style.display=e.target.checked?'':'none';}});
 $('decrease').onclick=()=>setPressure(0,-.001);$('increase').onclick=()=>setPressure(0,.001);$('equalize').onclick=()=>setPressure(0,-S.room[0].pressure);
 $('decrease2').onclick=()=>setPressure(1,-.001);$('increase2').onclick=()=>setPressure(1,.001);$('equalize2').onclick=()=>setPressure(1,-S.room[1].pressure);
-$('power-switch').onclick=()=>{S.status=S.status==='off'?'on':'off';log('Power '+S.status);render();};
-$('randomize').onclick=()=>{S.room.forEach(q=>q.offset=randomOffset());S.calibrated=false;render();say('A new unknown sensor offset has been introduced.');};
-$('reset').onclick=()=>{S=stateFactory();$('room-line').value='room1';$('ref-line').value='corridor';$('exp1').value='';$('exp2').value='';render();say('Training simulator reset.');};
-$('exp1').onchange=$('exp2').onchange=()=>{log('Expansion connection changed');render();say('Sensor physically connected. Enable its slot under Room Settings → Sensor Settings → Sensor Enable.');};
+let powerHoldStart=0;
+ $('power-switch').addEventListener('pointerdown',()=>{powerHoldStart=Date.now();});
+ $('power-switch').addEventListener('pointerup',()=>{if(powerHoldStart && Date.now()-powerHoldStart>=2750){S.status=S.status==='off'?'on':'off';if(S.status==='off')S.room.forEach(q=>{q.badSince=null;q.alarmEventRecorded=false;});S.sleeping=false;S.lastActivity=Date.now();log('Power '+S.status);render();}else if(S.sleeping){S.sleeping=false;S.lastActivity=Date.now();render();}else say('Hold ON/OFF for approximately 3 seconds to toggle power; a brief press wakes the display.');powerHoldStart=0;});
+ 
+$('knock-case').onclick=()=>{if(S.knock&&S.sleeping){S.sleeping=false;S.lastActivity=Date.now();render();say('Display woken by knock sensor.');}else say(S.knock?'Knock detected. Display is already awake.':'Knock sensor disabled under Administration → Options.');};
+$('randomize').onclick=()=>{S.room.forEach(q=>{q.offset=randomOffset();q.calibrated=false;q.lastNoise=0;});S.calibrated=false;render();say('A new unknown sensor offset has been introduced.');};
+$('reset').onclick=()=>{S=stateFactory();enforceBuiltInPressure();try{localStorage.removeItem(STORAGE_KEY)}catch{}$('room-line').value='room1';$('ref-line').value='corridor';$('exp1').value='';$('exp2').value='';for(const i of [1,2]){$('exp'+i+'-room').value=String(i-1);$('exp'+i+'-slot').value='0';$('polarity'+i).value='Negative';}$('charger').checked=true;$('usb-drive').checked=false;render();say('Training simulator reset.');};
+function changeExpansion(){S.expConnections=[1,2].map(i=>({type:$('exp'+i).value,room:Number($('exp'+i+'-room').value),slot:Number($('exp'+i+'-slot').value)}));log('Module connection / DIP settings changed');render();say('Connection changed. The sensor appears only when its type, DIP room, DIP sensor slot and software enablement agree.');}
+ for(const i of [1,2])for(const suffix of ['', '-room','-slot'])$('exp'+i+suffix).addEventListener('change',changeExpansion);
+ for(const i of [1,2])$('polarity'+i).onchange=()=>{S.room[i-1].polarity=$('polarity'+i).value;S.room[i-1].badSince=null;log('Room '+i+' pressure objective updated');render();};
+ $('charger').onchange=()=>{S.chargerConnected=$('charger').checked;S.sleeping=false;S.lastActivity=Date.now();render();};
+ $('usb-drive').onchange=()=>{S.usbInserted=$('usb-drive').checked;render();};
+ 
 const taskIds=['job','room','zero','pressure','alarm','module'];const taskText={job:'Set the job number to TRAIN204 using the real on-screen keyboard.',room:'Set Room 1 status to Unoccupied, then observe the blue frame.',zero:'Vent both ROOM and REF to Open / vented, then perform zero calibration.',pressure:'Use DOWN to make Room 1 reach −0.0200 inWC or lower; ROOM → Room 1 and REF → Corridor.',alarm:'Use ROOM SETTINGS → ROOM 1 → SENSOR SETTINGS → ALARM TRIGGERS to set Sensor 1 low alarm to −5.000 Pa.',module:'Connect a Temp / RH sensor to EXP. 1, then enable Temperature Sensor 1 in Room 1 sensor settings.'};
-function taskComplete(id){switch(id){case 'job':return S.job==='TRAIN204';case 'room':return !S.room[0].occupied;case 'zero':return S.calibrated&&$('room-line').value==='open'&&$('ref-line').value==='open';case 'pressure':return S.room[0].pressure<=-.020&&$('room-line').value==='room1'&&$('ref-line').value==='corridor';case 'alarm':return Math.abs(toPa(S.room[0].trigger.low[0])+5)<.002;case 'module':return $('exp1').value==='temperature'&&S.room[0].sensors[0].temperature;default:return false;}}
+function taskComplete(id){switch(id){case 'job':return S.job==='TRAIN204';case 'room':return !S.room[0].occupied;case 'zero':return S.calibrated&&S.room[0].calibrated&&Math.abs(S.room[0].offset)<.0001&&$('room-line').value==='open'&&$('ref-line').value==='open';case 'pressure':return S.room[0].pressure<=-.020&&$('room-line').value==='room1'&&$('ref-line').value==='corridor';case 'alarm':return Math.abs(toPa(S.room[0].trigger.low[0])+5)<.002;case 'module':return $('exp1').value==='temperature'&&S.room[0].sensors[0].temperature;default:return false;}}
 function renderTask(){let id=S.taskId,el=$('task-body');if(!id){el.innerHTML='<p class="tiny">Choose a task to practice the real menu workflow.</p>';return;}let done=S.tasksDone.has(id);el.innerHTML=`<div class="task-title">${esc(id.toUpperCase())} ${done?'✓':''}</div><p>${esc(taskText[id])}</p>${S.showHint?`<div class="help">${esc(hints[id])}</div>`:''}`;document.querySelectorAll('.focus').forEach(el=>el.classList.remove('focus'));if(S.showHint){let target=null;if(id==='job')target=S.view==='home'||S.view==='main-menu'?document.querySelector('.status-top>button'):null;
 if(id==='room'&&S.view==='room-tools')target=document.querySelector('[data-id="room-status"]');if(id==='zero'&&S.view==='room-tools')target=document.querySelector('[data-id="cal-confirm"]');if(id==='pressure')target=$('decrease');if(id==='alarm'&&S.view==='sensor-settings')target=document.querySelector('[data-id="alarm-triggers"]');if(id==='module'&&S.view==='sensor-settings')target=document.querySelector('[data-id="sensor-enable"]');if(target)target.classList.add('focus');}}
 const hints={job:'Tap the job number in the upper-left status bar. The real PPM4 uses an alphabetic on-screen keyboard; use ACCEPT to save.',room:'Tap ⚙ → ROOM SETTINGS → ROOM 1 → ROOM STATUS → UNOCCUPIED → ACCEPT.',zero:'Select Open / vented for both physical ports (right of screen), then tap ⚙ → ROOM SETTINGS → ROOM 1 → CALIBRATE.',pressure:'Change ROOM to Room 1 and REF to Corridor. Press − DOWN on the Pressure test bench until the simulated room pressure is below −0.0200.',alarm:'Tap ⚙ → ROOM SETTINGS → ROOM 1 → SENSOR SETTINGS → ALARM TRIGGERS. Use −5.000 Pa for Sensor 1 LOW PRESSURE ALARM and SUBMIT.',module:'Choose Temp / RH under EXP. 1. Tap ⚙ → ROOM SETTINGS → ROOM 1 → SENSOR SETTINGS → SENSOR ENABLE. Check Temperature Sensor Enable under Sensor 1, then SUBMIT.'};
@@ -172,5 +494,5 @@ $('task-select').onchange=()=>{S.taskId=$('task-select').value;S.showHint=false;
 $('hint').onclick=()=>{S.showHint=!S.showHint;render();};
 $('check').onclick=()=>{if(!S.taskId)return say('Select a task first.');if(taskComplete(S.taskId)){S.tasksDone.add(S.taskId);say('Task complete: '+taskText[S.taskId]);}else say('Not completed yet. Open Hint to see the exact steps.');render();};
 $('next-task').onclick=()=>{let k=taskIds.indexOf(S.taskId);S.taskId=taskIds[(k+1)%taskIds.length];$('task-select').value=S.taskId;S.showHint=false;render();};
-window.addEventListener('resize',render);setInterval(()=>{tickAlarm();if(S.view==='home')render();},1000);log('Training monitor started');render();
+window.addEventListener('resize',render);setInterval(()=>{S.room.forEach(q=>{if(q.calibrated)q.lastNoise=(Math.floor(Math.random()*3)-1)*.0001;});tickAlarm();const nextSignature=[S.sleeping,S.status,deviceNow().getMinutes(),...S.room.map((q,i)=>statusFrame(i)),...S.room.map(q=>q.calibrated?q.lastNoise:0)].join('|');if(nextSignature!==lastRenderSignature && !document.activeElement?.matches('[data-test-sensor]') && (S.view==='home'||S.sleeping||S.status==='off'))render();else persist();},1000);log('Training monitor started');render();
 </script></body></html>

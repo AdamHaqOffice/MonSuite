@@ -1,8 +1,10 @@
-export const APP_VERSION = '48.4.0';
-export const APP_BUILD_NAME = 'PPM4 Manual-Based Academy & Abatement Brand Colours';
+export const APP_VERSION = '48.5.0';
+export const APP_BUILD_NAME = 'PPM4 Firmware 2.4 Behavior & Sensor Rules';
 export const APP_BUILD_DATE = '2026-12-11';
 
 export const appReleaseNotes = [
+  'Refined the PPM4 Academy simulator against firmware 2.4: built-in R1S1 pressure, external Room 2 pressure, independent sensor alarm thresholds, average-based zero calibration, and Wi-Fi Success/Failed results.',
+  'Added documented Academy behavior audit and repeatable browser regression checks; settings stay in browser storage without passwords.',
   'Replaced the Academy simulator with the PPM4 manual-based 800×480 touchscreen and complete documented menu hierarchy, room configuration, alarms, calibration and practice tasks.',
   'Applied official Abatement navy, red, dark grey and light grey styling while retaining the actual PPM4 firmware display colours.',
   'Introduced MonSuite Academy with an interactive PPM4 touch-screen training simulator, room/reference tubing, pressure controls, sensor connections, calibration exercises, alarm settings, and guided tasks.',
